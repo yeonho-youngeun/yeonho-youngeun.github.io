@@ -178,3 +178,53 @@
 /* Free scrolling: no chapter snapping or automatic smooth scrolling. */
 html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!important}
 .hero-stage,.editorial>.ed-section,.editorial>.closing{scroll-snap-align:none!important;scroll-snap-stop:normal!important}
+/* Keep the account sticker beside, rather than behind, the heading text. */
+#account .sticker-account{left:-105px;top:-12px;transform:rotate(-16deg)}
+@media(max-width:359px){#account .sticker-account{left:-88px;top:-10px}}
+
+#about>.notebook-contact{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--burgundy);color:#fff;border:0;border-radius:28px;padding:16px 28px;min-width:240px;min-height:56px;font-size:18px;margin-top:32px;box-shadow:0 5px 14px #782b3d22;transition:background .2s,transform .2s}#about>.notebook-contact:hover{background:#642536}#about>.notebook-contact:active{transform:scale(.98)}
+/* Keep the full sticker inside the frame and clear of the centered title. */
+#account .sticker-account{left:8px;top:18px;width:110px;height:118px;transform:rotate(-12deg)}
+@media(max-width:359px){#account .sticker-account{left:4px;top:18px;width:88px;height:96px}}
+#account .sticker-account{left:4px;top:4px;width:168px;height:178px;transform:rotate(-10deg)}
+#account>.ed-eyebrow,#account>.ed-heading{align-self:flex-end;width:calc(100% - 130px)}
+@media(max-width:359px){#account .sticker-account{left:2px;top:6px;width:142px;height:151px}#account>.ed-eyebrow,#account>.ed-heading{width:calc(100% - 106px)}}
+/* Preserve the original centered heading; position only the decoration. */
+#account>.ed-eyebrow,#account>.ed-heading{align-self:center;width:100%;text-align:center}
+#account .sticker-account{left:4px;top:130px;width:168px;height:178px;transform:rotate(-10deg)}
+@media(max-width:359px){#account>.ed-eyebrow,#account>.ed-heading{width:100%}#account .sticker-account{left:2px;top:130px;width:142px;height:151px}}
+
+/* Compact account cards with optional number disclosure. */
+.account-details{background:#fffaf5e6;border-color:#e0d2cf!important;border-radius:14px;margin:10px 0}.account-details>div.account-list{padding:0 18px}.account-row{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 0}.account-row>div:first-child{min-width:0}.account-row p{font-size:18px;color:#342b2e}.account-bank{display:block;font-size:14px;color:#8c777d;margin-top:7px}.account-number{margin-top:10px}.account-number summary{display:inline-block;padding:0!important;font-size:14px!important;color:#87505f;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left!important}.account-number p{font-size:16px;margin:10px 0 0!important;letter-spacing:.03em}.account-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.account-buttons button{padding:12px 8px;min-height:44px;border-radius:9px;font-size:15px}.account-buttons .copy-account{grid-column:1;grid-row:1;border-color:#cbb2b8;color:var(--burgundy);background:#fff}.account-buttons .pay-preview{grid-column:2;grid-row:1;background:#fee500;color:#292000}.account-details>.account-list>.account-row:first-child{border-top:1px solid #e4d8d8}
+/* Compact spacing for account disclosure cards. */
+.account-details>div.account-list{padding:0 14px}
+.account-row{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px 0;align-items:center}
+.account-row p{font-size:16px;line-height:1.6}
+.account-bank{font-size:13px;margin-top:3px}
+.account-number{margin-top:6px}
+.account-number summary{font-size:12px!important}
+.account-number p{font-size:14px;margin-top:6px!important}
+.account-buttons{grid-template-columns:1fr;gap:6px}
+.account-buttons button{padding:7px 12px;min-height:34px;font-size:13px;min-width:82px}
+.account-buttons .copy-account{grid-column:1;grid-row:1}
+.account-buttons .pay-preview{grid-column:1;grid-row:2}
+.account-details>summary{padding:15px 12px;font-size:17px}
+/* Group each account into two horizontal lines. */
+.account-row{display:block;position:relative;padding:16px 0 14px}
+.account-row>div:first-child{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px}
+.account-row>div:first-child>p{display:inline;margin:0}
+.account-bank{display:inline;margin:0;font-size:13px}
+.account-number{flex-basis:100%;margin:10px 0 0;min-height:34px}
+.account-number summary{padding:8px 0!important;line-height:18px}
+.account-number p{margin:8px 0 0!important}
+.account-buttons{position:absolute;right:0;top:49px;display:flex;flex-direction:row;gap:7px}
+.account-buttons button{min-width:74px;min-height:32px;padding:6px 10px}
+.account-details .account-number[open]{padding-bottom:0}
+
+.direct-entry .hero-stage *{transition:none!important;animation:none!important}.direct-entry .camera-chrome-layer,.direct-entry .skip-opening{display:none!important}.direct-entry .photo-frame-container{top:0;bottom:0;height:100%;transform:none;aspect-ratio:auto}.direct-entry .wedding-photo{filter:none!important}
+
+.couple-profile .bride-childhood-photo{aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;clip-path:inset(0);transform:scale(1);border-radius:5px}
+
+.childhood-photo-frame{width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:5px;position:relative}.couple-profile .childhood-photo-frame .bride-childhood-photo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.8);transform-origin:50% 27%}
+
+#invite>.sticker-about{top:8px;right:-36px;width:180px;height:260px;transform:rotate(12deg);z-index:0}#invite>.heart-thread,#invite>.invite-copy{position:relative;z-index:1}@media(max-width:359px){#invite>.sticker-about{width:150px;height:218px;right:-30px}}
