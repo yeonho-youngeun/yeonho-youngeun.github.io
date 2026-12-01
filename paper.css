@@ -246,24 +246,19 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 .sticker-divider .sticker-about{background-image:url('assets/dog-stickers-web.webp');width:102px;height:136px}.divider-account .sticker-account{background-image:url('assets/account-dog-sticker-web.webp')}
 /* Centered inter-section stickers, preserving each source's proportions. */
 .sticker-divider{justify-content:center;height:212px;padding:8px 16px}
-.sticker-divider .sticker-about{width:147px;height:196px;background-size:200% 100%;background-position:left center;transform:rotate(5deg)}
+.sticker-divider .sticker-about{width:102.9px;height:137.2px;background-size:200% 100%;background-position:left center;transform:rotate(5deg)}
 .divider-account .sticker-account{width:180px;height:191px;background-size:contain;background-position:center;transform:rotate(-5deg)}
-@media(max-width:359px){.sticker-divider{height:192px}.sticker-divider .sticker-about{width:132px;height:176px}.divider-account .sticker-account{width:162px;height:172px}}
+@media(max-width:359px){.sticker-divider{height:192px}.sticker-divider .sticker-about{width:92.4px;height:123.2px}.divider-account .sticker-account{width:162px;height:172px}}
 
 /* Keep each sticker and its section heading together. */
-#about > .sticker-divider,
-#account > .sticker-divider {
+#about > .sticker-divider {
   flex-shrink: 0;
   height: auto;
   padding: 8px 16px;
   margin-bottom: 10px;
 }
-#about > .sticker-divider .sticker-about,
-#account > .sticker-divider .sticker-account {
+#about > .sticker-divider .sticker-about {
   position: static;
   inset: auto;
-  z-index: auto;
-}
-#account > .sticker-divider {
   z-index: auto;
 }
