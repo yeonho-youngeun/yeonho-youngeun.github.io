@@ -250,15 +250,61 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 .divider-account .sticker-account{width:180px;height:191px;background-size:contain;background-position:center;transform:rotate(-5deg)}
 @media(max-width:359px){.sticker-divider{height:192px}.sticker-divider .sticker-about{width:92.4px;height:123.2px}.divider-account .sticker-account{width:162px;height:172px}}
 
-/* Keep each sticker and its section heading together. */
+/* Butter introduces the couple. */
 #about > .sticker-divider {
   flex-shrink: 0;
   height: auto;
-  padding: 8px 16px;
-  margin-bottom: 10px;
+  justify-content: flex-start;
+  gap: clamp(12px, 4vw, 20px);
+  padding: 8px clamp(0px, 3vw, 16px);
+  margin-bottom: 24px;
 }
 #about > .sticker-divider .sticker-about {
   position: static;
   inset: auto;
   z-index: auto;
+}
+
+/* 넥슨 배찌체 © 넥슨코리아 https://brand.nexon.com/ko/ci-brand-guidelines/typeface */
+@font-face {
+  font-family: NexonBazzi;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/Bazzi.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+
+#about .about-speech {
+  position: relative;
+  margin: 0;
+  padding: 12px clamp(16px, 5.5vw, 29px);
+  border: 1px solid #e2bfc6;
+  border-radius: 28px;
+  background: #fff6f5;
+  color: var(--burgundy);
+  font-family: NexonBazzi, GrandpaSharing, 'Gyeonggi Batang', serif !important;
+  font-size: clamp(26px, 7vw, 34px);
+  font-weight: 400;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+#about .about-speech::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-left: 1px solid #e2bfc6;
+  border-bottom: 1px solid #e2bfc6;
+  background: inherit;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.couple-profile .childhood-photo-frame .groom-childhood-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: none;
+  transform: none;
 }
