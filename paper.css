@@ -228,3 +228,42 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 .childhood-photo-frame{width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:5px;position:relative}.couple-profile .childhood-photo-frame .bride-childhood-photo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.8);transform-origin:50% 27%}
 
 #invite>.sticker-about{top:8px;right:-36px;width:180px;height:260px;transform:rotate(12deg);z-index:0}#invite>.heart-thread,#invite>.invite-copy{position:relative;z-index:1}@media(max-width:359px){#invite>.sticker-about{width:150px;height:218px;right:-30px}}
+/* Simple-only performance and decoration layout. */
+.sticker-divider{display:flex;align-items:center;box-sizing:border-box;width:100%;height:136px;padding:0 24px;overflow:hidden}
+.divider-about{justify-content:flex-end}.divider-account{justify-content:flex-start}
+.sticker-divider .side-sticker{position:static;display:block;flex:none;width:142px;height:126px;filter:none;transform:rotate(8deg);background-size:200% 100%}
+.divider-account .side-sticker{width:150px;background-image:url('assets/account-dog-sticker.png');background-size:contain;background-position:center;transform:rotate(-8deg)}
+#about>.about-title,#account>.ed-eyebrow{margin-top:0}
+@media(max-width:359px){.sticker-divider{height:116px;padding:0 16px}.sticker-divider .side-sticker{width:120px;height:108px}}
+.hero-stage.captured .wedding-photo{will-change:auto}
+.lightbox-modal{backdrop-filter:none;background:#151313f5}
+.lightbox-modal.loading .lightbox-img{opacity:.65}
+.lightbox-content{overflow:hidden}.lightbox-img{display:block;flex:1;min-height:0;width:100%;height:100%;object-fit:contain}
+#galleryGrid{min-height:120px}.ed-gallery .notion-gallery-card{padding:0;background:#e9e2dd;aspect-ratio:1;display:block}
+.ed-gallery .notion-gallery-card img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.simple-share{text-align:center;padding:24px}.simple-share button{background:#fee500;border-radius:24px;padding:14px 24px;font-size:16px}.simple-share p{font-size:13px;margin-top:10px}
+
+.sticker-divider .sticker-about{background-image:url('assets/dog-stickers-web.webp');width:102px;height:136px}.divider-account .sticker-account{background-image:url('assets/account-dog-sticker-web.webp')}
+/* Centered inter-section stickers, preserving each source's proportions. */
+.sticker-divider{justify-content:center;height:212px;padding:8px 16px}
+.sticker-divider .sticker-about{width:147px;height:196px;background-size:200% 100%;background-position:left center;transform:rotate(5deg)}
+.divider-account .sticker-account{width:180px;height:191px;background-size:contain;background-position:center;transform:rotate(-5deg)}
+@media(max-width:359px){.sticker-divider{height:192px}.sticker-divider .sticker-about{width:132px;height:176px}.divider-account .sticker-account{width:162px;height:172px}}
+
+/* Keep each sticker and its section heading together. */
+#about > .sticker-divider,
+#account > .sticker-divider {
+  flex-shrink: 0;
+  height: auto;
+  padding: 8px 16px;
+  margin-bottom: 10px;
+}
+#about > .sticker-divider .sticker-about,
+#account > .sticker-divider .sticker-account {
+  position: static;
+  inset: auto;
+  z-index: auto;
+}
+#account > .sticker-divider {
+  z-index: auto;
+}
