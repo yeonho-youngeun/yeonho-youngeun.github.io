@@ -1,10 +1,15 @@
 (() => {
-  if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return;
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const publicOrigin = 'https://yeonho-youngeun.github.io';
+  if (!local && location.origin !== publicOrigin) return;
 
   const button = document.querySelector('.guest-snap-upload');
   const input = document.getElementById('snapInput');
   const status = document.getElementById('snapStatus');
-  const endpoint = '/api/guest-snap';
+  const endpoint = local
+    ? '/api/guest-snap'
+    : 'https://zgyrubqycytyhexmsuol.supabase.co/functions/v1/wedding-guest-snap';
+  let testCode = '';
 
   async function initialize() {
     const response = await fetch(endpoint, { cache: 'no-store' });
@@ -16,7 +21,10 @@
     status.textContent = '파일당 최대 100MB';
     button.disabled = false;
     input.disabled = false;
-    button.addEventListener('click', () => input.click());
+    button.addEventListener('click', () => {
+      if (!local && !testCode) testCode = window.prompt('게스트 스냅 테스트 코드를 입력해 주세요.')?.trim() || '';
+      if (local || testCode) input.click();
+    });
     input.addEventListener('change', async () => {
       const files = Array.from(input.files);
       if (!files.length) return;
@@ -35,12 +43,19 @@
             headers: {
               'Content-Type': file.type || 'application/octet-stream',
               'X-Snap-Filename': encodeURIComponent(file.name),
+              ...(!local && { 'X-Snap-Test-Code': testCode }),
             },
             body: file,
           });
           const result = await response.json();
           if (response.ok && result.uploaded) uploaded++;
-          else errorMessage = result.error || '파일을 저장하지 못했어요.';
+          else {
+            errorMessage = result.error || '파일을 저장하지 못했어요.';
+            if (response.status === 401) {
+              testCode = '';
+              break;
+            }
+          }
         } catch {
           errorMessage = '연결이 끊겼어요. 다시 시도해 주세요.';
         }
