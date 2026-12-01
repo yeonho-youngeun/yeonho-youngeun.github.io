@@ -48,8 +48,7 @@ async function initializeVenueMap(clientId) {
 async function initializeKakaoNavi(key) {
   try {
     if (!key) throw new Error('Missing navi configuration');
-    await loadMapScript('https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js');
-    Kakao.init(key);
+    await ensureSimpleKakao(key);
     naviButton.disabled = false;
     naviButton.addEventListener('click', () => {
       try {
@@ -62,7 +61,7 @@ async function initializeKakaoNavi(key) {
     naviStatus.textContent = '카카오내비 연결을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
   }
 }
-(async () => {
+async function initializeLocation() {
   try {
     const response = await fetch('./map-config.json');
     if (!response.ok) throw new Error('Configuration unavailable');
@@ -72,8 +71,11 @@ async function initializeKakaoNavi(key) {
     window.navermap_authFailure();
     naviStatus.textContent = '카카오내비 연결 준비 중입니다.';
   }
-})();
+}
 
+const locationObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){initializeLocation();locationObserver.disconnect();}},{rootMargin:'400px 0px'});
+locationObserver.observe(document.getElementById('location'));
+window.simpleKakaoReady = null;
 const invitationCopy = document.querySelector('.invite-copy');
 const copyObserver = new IntersectionObserver(entries => {
   if (entries.some(entry => entry.isIntersecting)) {
@@ -82,3 +84,10 @@ const copyObserver = new IntersectionObserver(entries => {
   }
 }, { threshold: 0.25 });
 copyObserver.observe(invitationCopy);
+
+let simpleKakaoPromise;
+function ensureSimpleKakao(key){
+ if(!simpleKakaoPromise) simpleKakaoPromise=(async()=>{if(!window.Kakao)await loadMapScript('https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js');if(!Kakao.isInitialized())Kakao.init(key);})();
+ window.simpleKakaoReady=simpleKakaoPromise;return simpleKakaoPromise;
+}
+window.prepareSimpleShare=async()=>{const response=await fetch('./map-config.json');const config=await response.json();return ensureSimpleKakao(config.kakaoJavascriptKey);};
