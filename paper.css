@@ -268,7 +268,7 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 /* 넥슨 배찌체 © 넥슨코리아 https://brand.nexon.com/ko/ci-brand-guidelines/typeface */
 @font-face {
   font-family: NexonBazzi;
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/Bazzi.woff') format('woff');
+  src: url('assets/nexon-bazzi.woff') format('woff');
   font-weight: 400;
   font-display: swap;
 }
