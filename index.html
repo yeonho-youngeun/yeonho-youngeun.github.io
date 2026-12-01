@@ -537,10 +537,12 @@
     }
 
     .cam-mode-strip {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       align-items: center;
-      justify-content: center;
-      gap: 16px;
+      justify-items: center;
+      width: 100%;
+      max-width: 290px;
       font-size: 13px;
       margin-bottom: 18px;
     }
