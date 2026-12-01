@@ -66,25 +66,28 @@ Deno.serve(async request => {
         'X-Upload-Content-Type': type,
         'X-Upload-Content-Length': String(size),
       },
-      body: JSON.stringify({ name: `${randomUUID().slice(0, 8)}-${name}`, parents: [folderId] }),
+      body: JSON.stringify({ name: `${crypto.randomUUID().slice(0, 8)}-${name}`, parents: [folderId] }),
       signal: AbortSignal.timeout(15000),
     });
     const uploadUrl = session.headers.get('location');
     if (!session.ok || !uploadUrl || new URL(uploadUrl).origin !== 'https://www.googleapis.com') {
       return result({ error: 'Google Drive에서 업로드를 시작하지 못했어요.' }, 502);
     }
+    const bytes = await request.arrayBuffer();
+    if (bytes.byteLength !== size) return result({ error: '파일 크기를 확인해 주세요.' }, 400);
     const uploadOptions: RequestInit = {
       method: 'PUT',
-      headers: { 'Content-Type': type, 'Content-Length': String(size) },
-      body: request.body,
-      
+      headers: { 'Content-Type': type },
+      body: bytes,
+
       redirect: 'error',
-      signal: AbortSignal.any([request.signal, AbortSignal.timeout(180000)]),
+      signal: AbortSignal.timeout(120000),
     };
     const uploaded = await fetch(uploadUrl, uploadOptions);
     if (!uploaded.ok) return result({ error: 'Google Drive에 파일을 저장하지 못했어요.' }, 502);
     return result({ uploaded: true });
-  } catch {
+  } catch (error) {
+    console.error('Guest Snap upload error', error instanceof Error ? error.name : 'unknown');
     return result({ error: '업로드 중 연결이 끊겼어요. 다시 시도해 주세요.' }, 502);
   }
 });
