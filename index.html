@@ -1661,7 +1661,7 @@
 <link rel="stylesheet" href="responsive.css" />
 <link rel="stylesheet" href="notebook.css" />
 <link rel="stylesheet" href="readability.css" />
-<link rel="stylesheet" href="paper.css?v=about-spacing-1" />
+<link rel="stylesheet" href="paper.css?v=gallery-paper-2" />
 </head>
 <body>
 
@@ -1999,9 +1999,14 @@
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
     </button>
-    <button type="button" id="galleryPrev" class="gallery-nav gallery-prev" aria-label="이전 사진">‹</button><button type="button" id="galleryNext" class="gallery-nav gallery-next" aria-label="다음 사진">›</button><span id="galleryPosition" class="gallery-position" aria-live="polite"></span><div class="lightbox-content">
+    <div class="lightbox-content">
       <img id="lightboxImg" alt="확대된 웨딩 사진" class="lightbox-img" />
       <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+    <div class="gallery-slide-controls" role="group" aria-label="사진 이동">
+      <button type="button" id="galleryPrev" class="gallery-nav" aria-label="이전 사진">‹</button>
+      <span id="galleryPosition" class="gallery-position" aria-live="polite"></span>
+      <button type="button" id="galleryNext" class="gallery-nav" aria-label="다음 사진">›</button>
     </div>
   </div>
 
@@ -2318,5 +2323,5 @@
 document.querySelectorAll('.transit-tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.transit-tabs button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');document.getElementById('transitContent').innerHTML=({subway:'<span class="line-one">1호선</span> <span class="line-two">2호선</span> 신도림역<br>* ③번 출구 테크노마트 지하 1층과 직접 연결',bus:'신도림역 정류장 하차<br>지선 : 5619, 6411, 6511, 6611<br>간선 : 160, 503, 600, 660, 662<br>지선 : 5615, 5714, 6512, 6515, 6516, 6637, 6640A, 6713',parking:'테크노마트 지하주차장 이용(B3~B7)<br>주차요원의 안내를 받으세요.<br>* 주차등록은 <mark>8층 키오스크</mark>에서 가능합니다. (3시간)'})[btn.dataset.tab]}));
 </script><script>
  document.getElementById('copyInvite')?.addEventListener('click',async()=>{const status=document.getElementById('shareStatus');try{await navigator.clipboard.writeText(location.href);status.textContent='주소를 복사했습니다.';}catch{status.textContent='주소창의 링크를 복사해 주세요.'}});
-</script><dialog id="contactDialog" class="contact-dialog" aria-labelledby="contactTitle"><button class="contact-close" aria-label="연락처 닫기" autofocus>×</button><h2 id="contactTitle">축하의 마음을 전해요</h2><p>전화 · 문자 · 카카오톡</p><div class="family-grid" id="familyGrid"></div><p style="margin:24px 0 0">연락처와 카카오톡 링크는 준비 중입니다.</p></dialog><script src="contacts.js"></script><script src="location.js"></script><script src="accounts.js"></script><script src="notices.js"></script><script src="closing.js"></script><script src="gallery.js?v=gallery-ready-1"></script><script src="share.js"></script><script src="guestbook-config.js"></script><script src="guestbook.js"></script><script src="guest-snap.js?v=drive-test-1"></script></body>
+</script><dialog id="contactDialog" class="contact-dialog" aria-labelledby="contactTitle"><button class="contact-close" aria-label="연락처 닫기" autofocus>×</button><h2 id="contactTitle">축하의 마음을 전해요</h2><p>전화 · 문자 · 카카오톡</p><div class="family-grid" id="familyGrid"></div><p style="margin:24px 0 0">연락처와 카카오톡 링크는 준비 중입니다.</p></dialog><script src="contacts.js"></script><script src="location.js"></script><script src="accounts.js"></script><script src="notices.js"></script><script src="closing.js"></script><script src="gallery.js?v=gallery-ready-2"></script><script src="share.js"></script><script src="guestbook-config.js"></script><script src="guestbook.js"></script><script src="guest-snap.js?v=drive-test-1"></script></body>
 </html>

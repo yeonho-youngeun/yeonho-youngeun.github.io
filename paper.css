@@ -148,7 +148,27 @@
 
 #location>.map-actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#location>.map-actions a,#location>.map-actions button{font-size:14px;padding:12px 2px;white-space:nowrap}.map-platform-icon{width:21px;height:21px;margin-right:4px;font-size:15px!important}.tmap-icon{background:linear-gradient(135deg,#ee45bd,#5667ef 55%,#00bfb8);color:white}
 
-.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:54px;border-radius:8px;background:#0006;color:white;font:38px/1 Arial;display:flex;align-items:center;justify-content:center}.gallery-prev{left:7px}.gallery-next{right:7px}.gallery-position{position:absolute;left:20px;top:30px;color:white;font:14px Arial;letter-spacing:.06em}
+.gallery-slide-controls {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  width: 100%;
+  padding: 4px 8px;
+  border-top: 1px solid #dbc8c5;
+  color: var(--burgundy);
+}
+.gallery-slide-controls .gallery-nav {
+  min-height: 44px;
+  border-radius: 50%;
+  color: inherit;
+  font: 32px/1 Arial, sans-serif;
+}
+.gallery-slide-controls .gallery-nav:hover { background: #752d3c12; }
+.gallery-slide-controls .gallery-position {
+  text-align: center;
+  font: 15px/1.2 'Gyeonggi Batang', serif;
+  font-variant-numeric: tabular-nums;
+}
 
 .couple-profile .profile-family{font-size:17px;line-height:1.9;margin-top:28px;color:#292326}.editorial .profile-family strong{font-weight:700!important;font-synthesis:weight}
 
@@ -286,11 +306,29 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 #about>.about-title,#account>.ed-eyebrow{margin-top:0}
 @media(max-width:359px){.sticker-divider{height:116px;padding:0 16px}.sticker-divider .side-sticker{width:120px;height:108px}}
 .hero-stage.captured .wedding-photo{will-change:auto}
-.lightbox-modal{backdrop-filter:none;background:#151313f5}
+.lightbox-modal {
+  backdrop-filter: none;
+  background: #faf9f6 url('assets/paper-texture.png') center top / 470px auto repeat;
+  padding: 58px 14px max(12px, env(safe-area-inset-bottom));
+}
+.lightbox-modal .lightbox-close-btn {
+  background: transparent;
+  color: var(--burgundy);
+}
+.lightbox-modal .lightbox-content { flex: 1; height: auto; }
+.lightbox-modal .lightbox-caption { color: var(--burgundy); }
+.lightbox-modal .lightbox-caption:empty { display: none; }
 .lightbox-modal.loading .lightbox-img{opacity:.65}
 .lightbox-content{overflow:hidden}.lightbox-img{display:block;flex:1;min-height:0;width:100%;height:100%;object-fit:contain}
 #galleryGrid{min-height:120px}.ed-gallery .notion-gallery-card{padding:0;background:#e9e2dd;aspect-ratio:1;display:block}
 .ed-gallery .notion-gallery-card img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.ed-gallery .notion-gallery-card:has(.gallery-photo-unavailable) {
+  display: grid;
+  place-items: center;
+  color: var(--burgundy);
+}
+.gallery-photo-unavailable { padding: 12px; }
+.ed-gallery .notion-gallery-card:has(.gallery-photo-unavailable) img { display: none; }
 .ed-gallery .notion-gallery-card img:not(.is-ready),.lightbox-img:not([src]){visibility:hidden}
 .simple-share{text-align:center;padding:24px}.simple-share button{background:#fee500;border-radius:24px;padding:14px 24px;font-size:16px}.simple-share p{font-size:13px;margin-top:10px}
 
