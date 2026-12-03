@@ -301,6 +301,16 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 .divider-account .sticker-account{width:180px;height:191px;background-size:contain;background-position:center;transform:rotate(-5deg)}
 @media(max-width:359px){.sticker-divider{height:192px}.sticker-divider .sticker-about{width:92.4px;height:123.2px}.divider-account .sticker-account{width:162px;height:172px}}
 
+#about {
+  padding-top: 128px;
+}
+
+@media (max-width: 359px) {
+  #about {
+    padding-top: 104px;
+  }
+}
+
 /* Crop the shared artwork to x: 190–1574, y: 72–840. */
 #about > .about-banner {
   position: relative;
