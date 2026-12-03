@@ -3,7 +3,7 @@
 .closing,.ed-footer{background:transparent}
 .invite .heart-thread{width:min(100%,350px);height:100px;margin:10px auto 26px}
 .heart-thread svg{stroke:#a42c48;stroke-width:1.65;filter:none!important}
-.invite .invite-copy{font-family:Pretendard,'Noto Sans KR',sans-serif;font-size:18px;line-height:1.95;color:#211c1d;max-width:380px}
+.invite .invite-copy{font-family:Pretendard,'Noto Sans KR',sans-serif;font-size:21px;line-height:1.95;color:#211c1d;max-width:380px}
 .invite .invite-copy p+p{margin-top:34px}
 .invite .invitation-photo{margin-top:38px}
 .calendar-title{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:400;letter-spacing:.12em;color:var(--burgundy);margin:0 0 28px}
@@ -17,7 +17,7 @@
 .wedding-day-badge{position:relative;isolation:isolate;background:transparent!important;border-radius:0;width:38px;height:36px;font-size:19px;color:white}
 .wedding-day-badge:before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--burgundy);clip-path:polygon(50% 95%,11% 61%,2% 39%,4% 20%,16% 7%,32% 5%,50% 19%,68% 5%,84% 7%,96% 20%,98% 39%,89% 61%)}
 .dday-unit-card{background:#eee8e380}
-@media(max-width:359px){.invite .invite-copy{font-size:16px}.calendar-event-info h2{font-size:19px}.calendar-venue{font-size:18px}.calendar-week{font-size:12px}}
+@media(max-width:359px){.invite .invite-copy{font-size:19px}.calendar-event-info h2{font-size:19px}.calendar-venue{font-size:18px}.calendar-week{font-size:12px}}
 
 /* Three equal thumbnails per row, progressively revealed in groups of nine. */
 .gallery-title{font:italic 38px/1.3 'Cormorant Garamond',serif;color:var(--burgundy);letter-spacing:.04em;margin:0 0 38px}
@@ -76,12 +76,40 @@
 .editorial .gallery-title,.editorial .calendar-title{font-family:'Cormorant Garamond',serif!important}
 .invite .heart-thread{width:min(100%,350px);height:auto;aspect-ratio:390/125;flex-shrink:0;margin:4px auto 26px}
 .invite .heart-thread svg{display:block;width:100%;height:100%;stroke:#bb294a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible;filter:none!important}
+@media (prefers-reduced-motion: no-preference) {
+  .heart-thread.will-draw path {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  .heart-thread.is-drawing path {
+    animation: draw-heart-thread 1.8s ease-in-out forwards;
+  }
+}
+
+@keyframes draw-heart-thread {
+  to { stroke-dashoffset: 0; }
+}
+
 
 .address-copy{align-self:center;padding:11px 24px;border:1px solid #d7c0c3;border-radius:10px;background:#fff9;color:var(--burgundy);font-size:17px}.address-copy-status{min-height:24px;font-size:13px;line-height:1.6;margin:8px 0 12px;color:#87505f}
 
 .venue-map{width:100%;height:300px;flex-shrink:0;border-radius:12px;overflow:hidden;background:#f0eeeb}.venue-map[hidden]{display:none}.map-status{font-size:13px;line-height:1.7;color:#88777c}.map-status:empty{display:none}.map-actions button{flex:1;padding:14px 2px;font-size:17px;border:1px solid #d7c0c3;border-radius:22px;color:var(--burgundy)}.map-actions button:disabled{opacity:.5}.venue-map *{font-family:Arial,sans-serif!important}
 /* Consistent viewport sizing across desktop browsers. */
 @media(min-width:768px){.mobile-shell{width:440px;height:calc(100dvh - 56px);transform:none;zoom:1}}
+/* 어비 율체 © 어비(송태민) https://uhb.kr/uhbeefont/yul/ */
+@font-face {
+  font-family: 'UhBee Yul';
+  src: url('assets/uhbee-yul.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+#invite .invite-copy,
+#invite .invite-copy p {
+  font-family: 'UhBee Yul', 'Gyeonggi Batang', serif !important;
+}
+
 .invite-copy p{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}
 .invite-copy.is-visible p{opacity:1;transform:translateY(0)}
 .invite-copy.is-visible p:nth-child(2){transition-delay:.25s}.invite-copy.is-visible p:nth-child(3){transition-delay:.5s}
@@ -252,7 +280,7 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 #invite>.sticker-about{top:8px;right:-36px;width:180px;height:260px;transform:rotate(12deg);z-index:0}#invite>.heart-thread,#invite>.invite-copy{position:relative;z-index:1}@media(max-width:359px){#invite>.sticker-about{width:150px;height:218px;right:-30px}}
 /* Simple-only performance and decoration layout. */
 .sticker-divider{display:flex;align-items:center;box-sizing:border-box;width:100%;height:136px;padding:0 24px;overflow:hidden}
-.divider-about{justify-content:flex-end}.divider-account{justify-content:flex-start}
+.divider-account{justify-content:flex-start}
 .sticker-divider .side-sticker{position:static;display:block;flex:none;width:142px;height:126px;filter:none;transform:rotate(8deg);background-size:200% 100%}
 .divider-account .side-sticker{width:150px;background-image:url('assets/account-dog-sticker.png');background-size:contain;background-position:center;transform:rotate(-8deg)}
 #about>.about-title,#account>.ed-eyebrow{margin-top:0}
@@ -273,59 +301,30 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 .divider-account .sticker-account{width:180px;height:191px;background-size:contain;background-position:center;transform:rotate(-5deg)}
 @media(max-width:359px){.sticker-divider{height:192px}.sticker-divider .sticker-about{width:92.4px;height:123.2px}.divider-account .sticker-account{width:162px;height:172px}}
 
-/* Butter introduces the couple. */
-#about > .sticker-divider {
-  container-type: inline-size;
-  flex-shrink: 0;
-  height: auto;
-  justify-content: flex-start;
-  gap: clamp(12px, 4vw, 20px);
-  padding: 8px clamp(0px, 3vw, 16px);
-  margin-bottom: 24px;
-}
-#about > .sticker-divider .sticker-about {
-  width: clamp(52px, 25cqw, 103px);
-  height: auto;
-  aspect-ratio: 3 / 4;
-  position: static;
-  inset: auto;
-  z-index: auto;
-}
-
-/* 넥슨 배찌체 © 넥슨코리아 https://brand.nexon.com/ko/ci-brand-guidelines/typeface */
-@font-face {
-  font-family: NexonBazzi;
-  src: url('assets/nexon-bazzi.woff') format('woff');
-  font-weight: 400;
-  font-display: swap;
-}
-
-#about .about-speech {
+/* Crop the shared artwork to x: 214–946, y: 105–497. */
+#about > .about-banner {
   position: relative;
-  margin: 0;
+  overflow: hidden;
   flex: none;
-  padding: 12px clamp(11px, 5cqw, 29px);
-  border: 1px solid #e2bfc6;
-  border-radius: 28px;
-  background: #fff6f5;
-  color: var(--burgundy);
-  font-family: NexonBazzi, GrandpaSharing, 'Gyeonggi Batang', serif !important;
-  font-size: clamp(20px, 8cqw, 34px);
-  font-weight: 400;
-  line-height: 1.15;
-  white-space: nowrap;
+  width: min(85vw, 390px);
+  aspect-ratio: 732 / 392;
+  margin: 0 auto clamp(32px, 9vw, 50px);
 }
-#about .about-speech::before {
-  content: '';
+
+.about-banner img {
   position: absolute;
-  top: 50%;
-  left: -6px;
-  width: 10px;
-  height: 10px;
-  border-left: 1px solid #e2bfc6;
-  border-bottom: 1px solid #e2bfc6;
-  background: inherit;
-  transform: translateY(-50%) rotate(45deg);
+  display: block;
+  width: calc(100% * 1200 / 732);
+  max-width: none;
+  height: auto;
+  left: calc(-100% * 214 / 732);
+  top: calc(-100% * 105 / 392);
+}
+
+@media (min-width: 768px) {
+  #about > .about-banner {
+    width: min(390px, calc((100dvh - 32px) * .48));
+  }
 }
 
 .couple-profile .childhood-photo-frame .groom-childhood-photo {

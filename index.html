@@ -11,7 +11,7 @@
 <meta property="og:image:height" content="627">
 <!-- SIMPLE_SHARE_END -->
   <script>
-    if(Date.now() >= Date.parse('2027-04-17T00:00:00+09:00') || location.hash === '#snap') document.documentElement.classList.add('direct-entry');
+    if(location.hash === '#snap') document.documentElement.classList.add('direct-entry');
   </script>
   <meta name="description" content="이연호 · 김영은, 우리의 새로운 시작에 초대합니다. 2027년 4월 17일 · 웨딩시티 신도림." />
   <meta charset="UTF-8" />
@@ -1661,7 +1661,7 @@
 <link rel="stylesheet" href="responsive.css" />
 <link rel="stylesheet" href="notebook.css" />
 <link rel="stylesheet" href="readability.css" />
-<link rel="stylesheet" href="paper.css?v=camera-reveal-1" />
+<link rel="stylesheet" href="paper.css?v=about-image-1" />
 </head>
 <body>
 
@@ -1677,10 +1677,10 @@
       <div id="photoFrameContainer" class="photo-frame-container">
         <img
           id="weddingPhoto"
-          src="assets/main-poster-pink.jpg"
+          src="assets/main-poster-pink.jpg?v=1"
           alt="이연호 김영은 웨딩 포스터"
           class="wedding-photo"
-          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%221066%22 viewBox=%220 0 800 1066%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%23f5e4d7%22/><stop offset=%22100%25%22 stop-color=%22%23c8a48f%22/></linearGradient></defs><rect width=%22800%22 height=%221066%22 fill=%22url(%23g)%22/><text x=%22400%22 y=%22533%22 font-family=%22serif%22 font-size=%2234%22 fill=%22%234a352b%22 text-anchor=%22middle%22>YEONHO &amp; YOUNGEUN</text></svg>';"
+          onerror="if (this.dataset.retried) { this.style.visibility = 'hidden'; } else { this.dataset.retried = 'true'; this.src = 'https://yeonho-youngeun.github.io/assets/main-poster-pink.jpg'; }"
         />
         <div id="posterVignette" class="poster-vignette"></div>
       </div>
@@ -1786,7 +1786,8 @@
           <div class="cam-shutter-row">
             <div class="cam-thumb-circle">
               <img
-                src="assets/main-poster-pink.jpg"
+                src="assets/main-poster-pink.jpg?v=1"
+                onerror="if (this.dataset.retried) { this.style.visibility = 'hidden'; } else { this.dataset.retried = 'true'; this.src = 'https://yeonho-youngeun.github.io/assets/main-poster-pink.jpg'; }"
                 alt="갤러리 썸네일"
               />
             </div>
@@ -1811,8 +1812,12 @@
          2. 노션(Notion) 스타일 초대장 본문 & 단체 카카오톡방 방명록
     ========================================================================= -->
     <main id="invitationBody" class="editorial">
-      <section class="ed-section invite" id="invite"><div class="ribbon heart-thread" aria-hidden="true"><svg viewBox="70 40 390 125" preserveAspectRatio="xMidYMid meet" fill="none"><path d="M82 142 C115 116 152 133 192 131 C221 131 246 117 257 89 C269 58 245 38 230 56 C221 66 216 84 224 82 C236 79 209 46 192 66 C169 94 216 126 239 132 C260 139 281 122 289 107 C301 85 276 82 267 98 C261 110 266 113 268 103 C273 86 251 74 242 89 C223 120 257 153 298 151 C335 151 353 124 387 125 C413 127 438 128 447 113"/></svg></div><div class="invite-copy"><p>평생을 함께하고 싶은<br>사람을 만났습니다.</p><p>앞으로 겪을 수많은 날들 속에서<br>때로는 친구처럼, 때로는 연인처럼<br>서로를 웃게 하며<br>재미있게 잘 살겠습니다.</p><p>저희의 결혼식이라는 특별한 여행의<br>시작점에 소중한 분들을 초대합니다.<br>오셔서 자리를 빛내주세요!</p></div><figure class="invitation-photo"><img src="assets/invitation-chapter.png" alt="푸른 하늘 아래 서로에게 다가가는 두 사람" loading="lazy"><figcaption>OUR FIRST CHAPTER, TOGETHER</figcaption></figure></section>
-      <section class="ed-section" id="about" aria-label="신랑 신부 소개"><div class="sticker-divider divider-about"><span class="side-sticker sticker-about" aria-hidden="true"></span><h2 class="about-speech">소개합니다</h2></div><div class="couple-profiles"><article class="couple-profile"><div class="childhood-photo-frame"><img class="profile-sticker groom-childhood-photo" src="assets/groom-childhood.jpg" alt="신랑 이연호의 어린 시절" width="720" height="899" loading="lazy"></div><h3><span>신랑</span> 이연호</h3><p>1990년생, 인천사람<br>안정형 <span class="profile-mbti">ENFJ</span><br>#취미부자 #IT개발자</p><p class="profile-description"><span class="profile-emoji" aria-hidden="true">💪</span>늘 힘이 되어주는 남편이 되겠습니다.</p><p class="profile-family"><strong>이종일 · 김상금</strong>의<br>아들 <strong>연호</strong></p></article><article class="couple-profile"><div class="childhood-photo-frame"><img class="profile-sticker bride-childhood-photo" src="assets/bride-childhood-original.png" alt="신부 김영은의 어린 시절" loading="lazy"></div><h3><span>신부</span> 김영은</h3><p>1992년생, 부천사람<br>알고 보면 다정한 <span class="profile-mbti">ISTJ</span><br>#계획은J #IT개발자</p><p class="profile-description"><span class="profile-emoji" aria-hidden="true">🪴</span>함께 성장하는<br>아내가 되겠습니다.</p><p class="profile-family"><strong>김종덕 · 이을순</strong>의<br>딸 <strong>영은</strong></p></article></div><button type="button" class="notebook-contact" data-open-contact><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H7l-4 3 1-6a8 8 0 1 1 16-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>축하 연락하기</span><span aria-hidden="true">↗</span></button></section>
+      <section class="ed-section invite" id="invite"><div class="ribbon heart-thread" aria-hidden="true"><svg viewBox="70 40 390 125" preserveAspectRatio="xMidYMid meet" fill="none"><path pathLength="1" d="M82 142 C115 116 152 133 192 131 C221 131 246 117 257 89 C269 58 245 38 230 56 C221 66 216 84 224 82 C236 79 209 46 192 66 C169 94 216 126 239 132 C260 139 281 122 289 107 C301 85 276 82 267 98 C261 110 266 113 268 103 C273 86 251 74 242 89 C223 120 257 153 298 151 C335 151 353 124 387 125 C413 127 438 128 447 113"/></svg></div><div class="invite-copy"><p>평생을 함께하고 싶은<br>사람을 만났습니다.</p><p>앞으로 겪을 수많은 날들 속에서<br>때로는 친구처럼, 때로는 연인처럼<br>서로를 웃게 하며<br>재미있게 잘 살겠습니다.</p><p>저희의 결혼식이라는 특별한 여행의<br>시작점에 소중한 분들을 초대합니다.<br>오셔서 자리를 빛내주세요!</p></div><figure class="invitation-photo"><img src="assets/invitation-chapter.png" alt="푸른 하늘 아래 서로에게 다가가는 두 사람" loading="lazy"><figcaption>OUR FIRST CHAPTER, TOGETHER</figcaption></figure></section>
+      <section class="ed-section" id="about" aria-label="신랑 신부 소개">
+        <h2 class="about-banner">
+          <img src="assets/about-title.jpg" alt="신랑 &amp; 신부 소개합니다" width="1200" height="630">
+        </h2>
+        <div class="couple-profiles"><article class="couple-profile"><div class="childhood-photo-frame"><img class="profile-sticker groom-childhood-photo" src="assets/groom-childhood.jpg" alt="신랑 이연호의 어린 시절" width="720" height="899" loading="lazy"></div><h3><span>신랑</span> 이연호</h3><p>1990년생, 인천사람<br>안정형 <span class="profile-mbti">ENFJ</span><br>#취미부자 #IT개발자</p><p class="profile-description"><span class="profile-emoji" aria-hidden="true">💪</span>늘 힘이 되어주는 남편이 되겠습니다.</p><p class="profile-family"><strong>이종일 · 김상금</strong>의<br>아들 <strong>연호</strong></p></article><article class="couple-profile"><div class="childhood-photo-frame"><img class="profile-sticker bride-childhood-photo" src="assets/bride-childhood-original.png" alt="신부 김영은의 어린 시절" loading="lazy"></div><h3><span>신부</span> 김영은</h3><p>1992년생, 부천사람<br>알고 보면 다정한 <span class="profile-mbti">ISTJ</span><br>#계획은J #IT개발자</p><p class="profile-description"><span class="profile-emoji" aria-hidden="true">🪴</span>함께 성장하는<br>아내가 되겠습니다.</p><p class="profile-family"><strong>김종덕 · 이을순</strong>의<br>딸 <strong>영은</strong></p></article></div><button type="button" class="notebook-contact" data-open-contact><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H7l-4 3 1-6a8 8 0 1 1 16-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>축하 연락하기</span><span aria-hidden="true">↗</span></button></section>
       
       <section class="ed-section" id="when"><div class="calendar-title">CALENDAR</div><div class="calendar-event-info"><h2>2027년 4월 17일 토요일 오후 3시</h2><p class="calendar-venue">웨딩시티 신도림 그랜드볼룸홀</p></div><div class="calendar-week"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div><div id="aprilCalendarGrid" class="notion-cal-grid"></div><div class="dday-timer-grid"><div class="dday-unit-card"><span id="cdDays" class="dday-num">000</span><span class="dday-label">DAYS</span></div><div class="dday-unit-card"><span id="cdHours" class="dday-num">00</span><span class="dday-label">HOURS</span></div><div class="dday-unit-card"><span id="cdMinutes" class="dday-num">00</span><span class="dday-label">MIN</span></div><div class="dday-unit-card"><span id="cdSeconds" class="dday-num">00</span><span class="dday-label">SEC</span></div></div><p class="countdown">연호 <span aria-hidden="true">♥</span> 영은의 결혼식까지 <strong id="ddayHeadline">D-DAY</strong></p></section>
       <section class="ed-section" id="location"><div class="ed-eyebrow">LOCATION</div><h2 class="ed-heading">오시는 길</h2><p class="loc-name">웨딩시티 신도림 · 그랜드볼룸홀</p><p class="loc-address">서울특별시 구로구 새말로 97<br>신도림테크노마트 11층</p><button type="button" class="address-copy" id="copyVenueAddress">주소 복사</button><p class="address-copy-status" id="venueCopyStatus" role="status" aria-live="polite"></p><div id="venueMap" class="venue-map" role="region" aria-label="웨딩시티 신도림 위치 지도"></div><p id="mapStatus" class="map-status" role="status">지도를 불러오는 중입니다.</p><div class="map-actions"><a href="https://naver.me/5Rh0OxaM" target="_blank" rel="noopener"><span class="map-platform-icon naver-icon" aria-hidden="true">N</span>네이버지도</a><button type="button" id="kakaoNavi" disabled><span class="map-platform-icon kakao-icon" aria-hidden="true">➤</span>카카오내비</button><a href="https://tmap.life/e2cb9dcd" target="_blank" rel="noopener noreferrer"><span class="map-platform-icon tmap-icon" aria-hidden="true">T</span>티맵</a></div><p id="naviStatus" class="map-status" role="status"></p><div class="transit-tabs" role="tablist"><button class="selected" data-tab="subway">지하철</button><button data-tab="bus">버스</button><button data-tab="parking">주차안내</button></div><div class="transit-content" id="transitContent"><span class="line-one">1호선</span> <span class="line-two">2호선</span> 신도림역<br>* ③번 출구 테크노마트 지하 1층과 직접 연결</div></section>
@@ -2002,6 +2007,18 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      const heartThread = document.querySelector('#invite .heart-thread');
+      if ('IntersectionObserver' in window) {
+        const heartObserver = new IntersectionObserver(([entry]) => {
+          if (entry.intersectionRatio < 0.35) return;
+          heartThread.classList.add('is-drawing');
+          heartObserver.disconnect();
+        }, { threshold: 0.35 });
+
+        heartThread.classList.add('will-draw');
+        heartObserver.observe(heartThread);
+      }
+
       /* ========================================================================
          1. 갤럭시 카메라 1:1 -> 천천히 초점(1.6초) -> 프레임 페이드아웃(1.1초)
       ======================================================================== */
@@ -2034,10 +2051,6 @@
         unlockScroll();
       }
       skip.addEventListener('click', e => { e.stopPropagation(); finishOpening(); });
-      weddingPhoto.addEventListener('error', finishOpening);
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finishOpening();
-      const weddingDayStart = Date.parse('2027-04-17T00:00:00+09:00');
-      if (Date.now() >= weddingDayStart || location.hash === '#snap') finishOpening();
       function openSnapDirectly() {
         if(location.hash !== '#snap') return;
         finishOpening();
@@ -2062,6 +2075,10 @@
 
       function triggerFocusSequence() {
         if (isFocusing) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          finishOpening();
+          return;
+        }
         isFocusing = true;
 
         if (navigator.vibrate) {
