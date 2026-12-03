@@ -301,24 +301,24 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 .divider-account .sticker-account{width:180px;height:191px;background-size:contain;background-position:center;transform:rotate(-5deg)}
 @media(max-width:359px){.sticker-divider{height:192px}.sticker-divider .sticker-about{width:92.4px;height:123.2px}.divider-account .sticker-account{width:162px;height:172px}}
 
-/* Crop the shared artwork to x: 214–946, y: 105–497. */
+/* Crop the shared artwork to x: 190–1574, y: 72–840. */
 #about > .about-banner {
   position: relative;
   overflow: hidden;
   flex: none;
   width: min(85vw, 390px);
-  aspect-ratio: 732 / 392;
+  aspect-ratio: 1384 / 768;
   margin: 0 auto clamp(32px, 9vw, 50px);
 }
 
 .about-banner img {
   position: absolute;
   display: block;
-  width: calc(100% * 1200 / 732);
+  width: calc(100% * 1774 / 1384);
   max-width: none;
   height: auto;
-  left: calc(-100% * 214 / 732);
-  top: calc(-100% * 105 / 392);
+  left: calc(-100% * 190 / 1384);
+  top: calc(-100% * 72 / 768);
 }
 
 @media (min-width: 768px) {
