@@ -1,4 +1,4 @@
-const venueAddress = '서울특별시 구로구 새말로 97 신도림테크노마트 11층 그랜드볼룸홀';
+const venueAddress = '서울특별시 구로구 새말로 97 신도림 테크노마트 11층 그랜드볼룸';
 document.getElementById('copyVenueAddress').addEventListener('click', async () => {
   const status = document.getElementById('venueCopyStatus');
   try {
@@ -38,7 +38,7 @@ async function initializeVenueMap(clientId) {
       center: position, zoom: 16, zoomControl: true, scrollWheel: false,
       zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT }
     });
-    new naver.maps.Marker({ position, map, title: '웨딩시티 신도림 · 11층 그랜드볼룸홀' });
+    new naver.maps.Marker({ position, map, title: '웨딩시티 신도림 · 11층 그랜드볼룸' });
     naver.maps.Event.once(map, 'init', () => { if (!document.getElementById('venueMap').hidden) mapStatus.textContent = ''; });
   } catch (error) {
     console.warn('Naver map initialization:', error.name, error.message);

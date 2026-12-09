@@ -10,6 +10,17 @@
 .calendar-event-info h2{font-size:21px;line-height:1.8;word-break:keep-all;font-weight:500}
 .calendar-venue{font-size:20px;font-weight:500;line-height:1.8;margin-top:4px;word-break:keep-all}
 .calendar-event-info{margin-bottom:36px}
+#when .calendar-card {
+  width: 100%;
+  padding: 12px clamp(10px, 3vw, 16px) 14px;
+  border: 1px solid #eee5df;
+  border-radius: 12px;
+  background: #fff;
+}
+#when .calendar-card .notion-cal-grid {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
 .calendar-week{border-top:0;font-family:Pretendard,sans-serif;font-size:14px;padding:10px 0 14px;color:#393337}
 .calendar-week span:first-child,.cal-cell.sun{color:#985867}
 .cal-cell{height:48px;font-size:20px}
@@ -120,6 +131,23 @@
 
 .guestbook-title{font-size:24px;letter-spacing:.13em;color:var(--burgundy);margin:0 0 30px}#guestbook{padding:40px 20px}.kakao-chat-scroll{height:clamp(480px,calc(var(--card-height) - 270px),760px);max-height:none}.kakao-room{width:100%}
 
+#snap .snap-page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 8px 18px;
+  border: 1px solid #dbc8c5;
+  border-radius: 24px;
+  color: var(--burgundy);
+  background: #faf9f6;
+  text-decoration: none;
+}
+#snap .snap-page-link:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}
 #snap{padding:48px 22px}.snap-heading{font-size:28px;line-height:1.5;margin:18px 0 36px}.guest-snap-card{background:#ffffffb8;border:1px solid #e7dfdb;border-radius:12px;padding:18px;box-shadow:0 3px 10px #54333e0a;width:100%;box-sizing:border-box}.guest-snap-cover{display:block;width:100%;height:210px;object-fit:cover;border-radius:8px 8px 0 0}.guest-snap-body{padding:0 2px 6px}.snap-date{font-size:17px;line-height:1.9;padding:25px 0;border-bottom:1px dashed #aaa}.snap-message p{font-size:17px;line-height:1.95;margin:25px 0}.guest-snap-upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;padding:14px 8px;background:#aaa7a5;color:#fff;border-radius:7px;font-size:18px;line-height:1.5;box-shadow:0 3px 7px #0001}.guest-snap-upload span{font-size:22px}.account-details summary span{transform:rotate(180deg)}.account-details[open] summary span{transform:rotate(0)}
 
 .notice-heading{font-size:27px;margin:0 0 36px;color:var(--burgundy)}.notice-box{width:100%;border:1px solid #d7c0c3;background:#fff9;border-radius:13px;overflow:hidden}.notice-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #dccdd0}.notice-tabs button{padding:20px 6px;font-size:18px;color:#95858a;border-bottom:2px solid transparent}.notice-tabs button[aria-selected="true"]{color:var(--burgundy);background:#f3e8e9;border-bottom-color:var(--burgundy)}.notice-panel{min-height:260px;box-sizing:border-box;padding:32px 20px;text-align:center;font-size:18px;line-height:1.95}.notice-panel p+p{margin-top:22px}.notice-panel mark{background:#f6e4ad;color:inherit}
