@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>우리들의 순간 | 이연호 ♥ 김영은</title>
+  <link rel="stylesheet" href="../refined.css">
+  <link rel="stylesheet" href="../burgundy.css">
+  <link rel="stylesheet" href="../responsive.css">
+  <link rel="stylesheet" href="../notebook.css">
+  <link rel="stylesheet" href="../readability.css">
+  <link rel="stylesheet" href="../paper.css?v=calendar-card-1">
+  <style>
+    :root { --burgundy: #752d3c; }
+    body { margin: 0; }
+    .snap-page { min-height: 100%; text-align: center; }
+    .snap-page .ed-eyebrow { letter-spacing: .3em; color: var(--burgundy); }
+    .snap-page .snap-heading { margin-bottom: 28px; }
+    .snap-page .guest-snap-upload:not(:disabled) { cursor: pointer; }
+    .snap-return {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-top: 24px;
+      padding: 8px 18px;
+      border: 1px solid #dbc8c5;
+      border-radius: 24px;
+      color: var(--burgundy);
+      background: #faf9f6;
+      text-decoration: none;
+    }
+    .snap-return:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; }
+  </style>
+  <script src="../guest-snap.js?v=drive-test-1" defer></script>
+</head>
+<body>
+  <main class="mobile-shell">
+    <div class="editorial snap-page">
+      <section id="snap" class="ed-section snap-section" aria-labelledby="snapHeading">
+        <p class="ed-eyebrow">GUEST SNAP</p>
+        <h1 id="snapHeading" class="snap-heading">우리들의 순간</h1>
+        <div class="guest-snap-card">
+          <div class="guest-snap-body">
+            <p class="snap-date">2027년 4월 17일(당일)부터<br>사진 및 영상 업로드가 가능합니다.</p>
+            <div class="snap-message"><p>결혼식의 행복한 순간을 함께 나눠주세요.</p></div>
+            <button type="button" class="guest-snap-upload" disabled>
+              <span aria-hidden="true">☁ ↑</span>사진 및 영상 업로드
+            </button>
+            <p id="snapStatus" class="small-note" role="status">업로드 기능 준비 중</p>
+            <input id="snapInput" type="file" accept="image/*,video/*" multiple hidden disabled>
+          </div>
+        </div>
+        <a class="snap-return" href="../"><span aria-hidden="true">←</span> 기본 청첩장으로 돌아가기</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
