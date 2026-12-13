@@ -9,7 +9,7 @@ document.querySelectorAll('.copy-account').forEach(button => {
 document.querySelectorAll('[data-kakaobank-open]').forEach(button => {
  button.addEventListener('click', async () => {
   const row = button.closest('.account-row');
-  const account = row?.querySelector('.copy-account')?.dataset.account;
+  const account = button.dataset.account || row?.querySelector('.copy-account')?.dataset.account;
   const status = document.getElementById('accountStatus');
   let copied = false;
 
