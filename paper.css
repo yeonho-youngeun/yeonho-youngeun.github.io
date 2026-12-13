@@ -433,3 +433,11 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 .account-row .account-buttons .open-kakaobank{display:block;width:100%;min-height:42px;padding:10px 14px;border:0;border-radius:10px;background:#fee500;color:#201d0d;font-size:14px;font-weight:600;line-height:1.4;text-align:center;white-space:nowrap}
 .account-row .account-buttons .open-kakaobank:active{transform:scale(.99)}
 .account-row .account-buttons .open-kakaobank:focus-visible{outline:2px solid #244883;outline-offset:2px}
+
+
+/* KakaoPay launch and account copy actions, stacked like the account reference. */
+.account-row .account-buttons{position:absolute;right:0;top:49px;display:flex;flex-direction:column;gap:7px;width:auto;margin:0}
+.account-row .account-buttons button{min-width:82px;min-height:38px;padding:7px 10px;border-radius:10px;font-size:14px;line-height:1.2}
+.account-row .account-buttons .open-kakaopay{display:flex;align-items:center;justify-content:center;gap:4px;border:0;background:#fee500;color:#171400;font-weight:700}
+.account-row .account-buttons .open-kakaopay svg{display:block;flex:none}
+.account-row .account-buttons .copy-account{border:1px solid #d9c7cb;background:#fff;color:#292326}
