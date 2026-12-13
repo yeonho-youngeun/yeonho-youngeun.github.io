@@ -1,6 +1,6 @@
 // Confirmed contact details for the invitation.
 const invitationContacts = [
- {role:'신랑',name:'이연호',phone:'',kakao:''},
+ {role:'신랑',name:'이연호',phone:'010-0000-0000',kakao:''},
  {role:'신부',name:'김영은',phone:'010-0000-0000',kakao:'0000eun22',kakaoQr:'assets/kakao-profile-qr.png'},
  {role:'신랑 아버지',name:'이종일',phone:'',kakao:''},
  {role:'신부 아버지',name:'김종덕',phone:'',kakao:''},
