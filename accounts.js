@@ -6,7 +6,7 @@ document.querySelectorAll('.copy-account').forEach(button => {
  });
 });
 
-document.querySelectorAll('[data-kakaobank-open]').forEach(button => {
+document.querySelectorAll('[data-kakaopay-open]').forEach(button => {
  button.addEventListener('click', async () => {
   const row = button.closest('.account-row');
   const account = button.dataset.account || row?.querySelector('.copy-account')?.dataset.account;
@@ -19,14 +19,14 @@ document.querySelectorAll('[data-kakaobank-open]').forEach(button => {
   }
 
   if (status) status.textContent = copied
-   ? '계좌번호를 복사했어요. 카카오뱅크 앱을 여는 중입니다.'
-   : '카카오뱅크 앱을 여는 중입니다. 계좌번호는 직접 복사해 주세요.';
+   ? '계좌번호를 복사했어요. 카카오페이 앱을 여는 중입니다.'
+   : '카카오페이 앱을 여는 중입니다. 계좌번호는 직접 복사해 주세요.';
 
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
   const isAndroid = /Android/.test(navigator.userAgent);
   const fallback = isIOS
-   ? 'https://apps.apple.com/kr/app/id1258016944'
-   : 'https://play.google.com/store/apps/details?id=com.kakaobank.channel';
+   ? 'https://apps.apple.com/kr/app/id1464496236'
+   : 'https://play.google.com/store/apps/details?id=com.kakaopay.app';
   let fallbackTimer = window.setTimeout(() => {
    if (document.visibilityState !== 'hidden') window.location.href = fallback;
   }, 1800);
@@ -35,7 +35,7 @@ document.querySelectorAll('[data-kakaobank-open]').forEach(button => {
   }, { once: true });
 
   window.location.href = isAndroid
-   ? 'intent://transfer#Intent;scheme=kakaobank;package=com.kakaobank.channel;end'
-   : 'kakaobank://transfer';
+   ? 'intent://#Intent;scheme=kakaopay;package=com.kakaopay.app;end'
+   : 'kakaopay://';
  });
 });
