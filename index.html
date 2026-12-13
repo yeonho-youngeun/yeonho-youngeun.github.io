@@ -2086,10 +2086,6 @@
         }
         isFocusing = true;
 
-        if (navigator.vibrate) {
-          try { navigator.vibrate(20); } catch (err) {}
-        }
-
         // 1단계 (0초 ~ 1.6초): 노란색 초점 박스 활성화 & 천천히 초점 맞추기
         if (camHintText) {
           camHintText.textContent = '초점을 맞추는 중...';
@@ -2099,6 +2095,10 @@
 
         // 2단계 (1.65초 ~ 2.75초): 초점이 완전히 맞춰진 직후 카메라 프레임 슬며시 페이드아웃
         setTimeout(() => {
+          // Haptic feedback at the simulated shutter/capture moment, after focus completes.
+          if (navigator.vibrate) {
+            try { navigator.vibrate(35); } catch (err) {}
+          }
           if (camCenterHint) camCenterHint.style.opacity = '0';
           cameraChromeLayer.classList.add('dismissed');
           heroStage.classList.add('captured');
