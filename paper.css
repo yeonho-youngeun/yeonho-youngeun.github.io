@@ -423,3 +423,9 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 
 /* KakaoBank app launch links beside account copy controls. */
 .account-buttons .open-kakaobank{border:1px solid #b6c8ee;background:#f4f7ff;color:#244883}
+
+
+/* Use the official KakaoBank app icon as the existing app launch button. */
+.account-buttons .open-kakaobank{display:grid;place-items:center;min-width:44px;min-height:44px;padding:5px;border:1px solid #dce4f5;border-radius:10px;background:#fff;line-height:0}
+.account-buttons .open-kakaobank img{display:block;width:32px;height:32px;border-radius:7px;object-fit:cover}
+.account-buttons .open-kakaobank:focus-visible{outline:2px solid #244883;outline-offset:2px}
