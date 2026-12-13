@@ -441,3 +441,12 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 .account-row .account-buttons .open-kakaopay{display:flex;align-items:center;justify-content:center;gap:4px;border:0;background:#fee500;color:#171400;font-weight:700}
 .account-row .account-buttons .open-kakaopay svg{display:block;flex:none}
 .account-row .account-buttons .copy-account{border:1px solid #d9c7cb;background:#fff;color:#292326}
+
+/* Keep stacked payment actions inside each collapsed account row. */
+.account-row{box-sizing:border-box;min-height:112px;padding:14px 92px 14px 0}
+.account-row .account-buttons{top:50%;transform:translateY(-50%);width:82px}
+.account-row .account-buttons button{box-sizing:border-box;width:82px;height:38px;min-width:82px;min-height:38px;padding:0 8px;display:flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap}
+.account-row .account-buttons .open-kakaopay{gap:4px}
+.account-number-line{display:flex;align-items:center;gap:8px;margin-top:5px}
+.account-number-line p{margin:0!important;line-height:1.2}
+.account-number-line .account-bank{display:inline-flex;margin:0;padding:4px 6px;border:1px solid #e0d2cf;border-radius:999px;font-size:12px;line-height:1;white-space:nowrap}
