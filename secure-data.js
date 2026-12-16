@@ -8,6 +8,8 @@
   phone:{
    groom:'CncQULSfqb6FcgggNUWV2D1ROyC9SoBeiNtBDTSiKcueVh5nSebeM5M=',
    bride:'UO/weohmswKfJpJQNefafTz40B244LeTaVJG5mqjedHFjSbn9SEgdhg='},
+  kakao:{
+   bride:'jjl2oIAuvCaPlVH3rRyfS0x4qsPEsmzwasrpZZl6T0kBayhIIA=='},
   account:{
    groom:'OE9CVWZJFx8zwEG0UBs9QjB4Z4Bjv1RubIrIi0ULSEfN5p8lU0nSGPE=',
    bride:'2GtzDLn7ulQzvHKi3Q4OtvHSTYYZrglc6aTWYpyA/FYI9wAiIj3uIA8='}

@@ -1,7 +1,7 @@
 // Phone numbers are stored encrypted in secure-data.js and decrypted on click.
 const invitationContacts = [
  {role:'신랑',name:'이연호',phoneId:'groom',kakao:''},
- {role:'신부',name:'김영은',phoneId:'bride',kakao:'0000eun22',kakaoQr:'assets/kakao-profile-qr.png'},
+ {role:'신부',name:'김영은',phoneId:'bride',kakaoId:'bride',kakaoQr:'assets/kakao-profile-qr.png'},
  {role:'신랑 아버지',name:'이종일',phoneId:'',kakao:''},
  {role:'신부 아버지',name:'김종덕',phoneId:'',kakao:''},
  {role:'신랑 어머니',name:'김상금',phoneId:'',kakao:''},
@@ -11,7 +11,7 @@ const contactIcons={phone:'<path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4c0 2
 const contactDialog=document.getElementById('contactDialog');
 let contactTrigger;
 let kakaoQrDialog;
-function openKakaoQr(person){
+async function openKakaoQr(person){
  if(!kakaoQrDialog){
   kakaoQrDialog=document.createElement('dialog');
   kakaoQrDialog.className='contact-dialog kakao-qr-dialog';
@@ -26,10 +26,11 @@ function openKakaoQr(person){
   });
   kakaoQrDialog.addEventListener('click',event=>{if(event.target===kakaoQrDialog){const r=kakaoQrDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)kakaoQrDialog.close();}});
  }
+ const kakaoId=await window.secureData.get('kakao',person.kakaoId);
  kakaoQrDialog.querySelector('.kakao-profile-qr').src=person.kakaoQr;
- kakaoQrDialog.querySelector('.kakao-profile-id').textContent=`카카오톡 ID · ${person.kakao}`;
+ kakaoQrDialog.querySelector('.kakao-profile-id').textContent=`카카오톡 ID · ${kakaoId}`;
  kakaoQrDialog.querySelector('.kakao-qr-status').textContent='다른 기기로 QR 코드를 스캔해 주세요.';
- kakaoQrDialog.dataset.kakaoId=person.kakao;
+ kakaoQrDialog.dataset.kakaoId=kakaoId;
  kakaoQrDialog.showModal();
 }
 for(const person of invitationContacts){
@@ -51,7 +52,7 @@ for(const person of invitationContacts){
   action.setAttribute('aria-label',`${person.role} ${label}${url||isQrKakao||isPhoneAction?'':' 준비 중'}`);
   action.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${contactIcons[kind]}</svg>`;actions.append(action);
  }
- const note=document.createElement('p');note.className='pending';note.textContent=hasPhone||person.kakao?'':'연락처 준비 중';card.append(role,name,actions,note);document.getElementById('familyGrid').append(card);
+ const note=document.createElement('p');note.className='pending';note.textContent=hasPhone||person.kakaoId||person.kakao?'':'연락처 준비 중';card.append(role,name,actions,note);document.getElementById('familyGrid').append(card);
 }
 document.querySelectorAll('[data-open-contact]').forEach(button=>button.addEventListener('click',()=>{contactTrigger=button;contactDialog.showModal();}));
 contactDialog.querySelector('.contact-close').addEventListener('click',()=>contactDialog.close());
