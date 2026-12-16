@@ -45,10 +45,7 @@ for(const person of invitationContacts){
   const isPhoneAction=kind!=='kakao'&&hasPhone;
   const action=document.createElement(url?'a':'button');
   if(isQrKakao){action.type='button';action.addEventListener('click',()=>openKakaoQr(person));}
-  else if(isPhoneAction){action.type='button';action.addEventListener('click',async()=>{
-   const phone=(await window.secureData.get('phone',person.phoneId)).replace(/[^\d+]/g,'');
-   if(phone)window.location.href=`${kind==='phone'?'tel':'sms'}:${phone}`;
-  });}
+  else if(isPhoneAction){action.type='button';action.addEventListener('click',()=>window.secureData.dial(person.phoneId,kind==='phone'?'tel':'sms'));}
   else if(url){action.href=url;action.target='_blank';action.rel='noopener noreferrer';}
   else{action.type='button';action.disabled=true;}
   action.setAttribute('aria-label',`${person.role} ${label}${url||isQrKakao||isPhoneAction?'':' 준비 중'}`);
