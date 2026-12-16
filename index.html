@@ -2078,8 +2078,39 @@
         window.removeEventListener('touchmove', blockTouchScroll);
       }
 
+      // Synthesized camera shutter (no audio file): two short filtered-noise clicks, like a mirror flip.
+      let shutterCtx;
+      function prepareShutter() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          shutterCtx = shutterCtx || new AC();
+          if (shutterCtx.state === 'suspended') shutterCtx.resume();
+        } catch (err) { shutterCtx = null; }
+      }
+      function playShutter() {
+        const ctx = shutterCtx;
+        if (!ctx) return;
+        try {
+          const click = (at, gain, freq, length) => {
+            const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3);
+            const src = ctx.createBufferSource(); src.buffer = buffer;
+            const filter = ctx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = freq; filter.Q.value = 0.9;
+            const amp = ctx.createGain(); amp.gain.value = gain;
+            src.connect(filter).connect(amp).connect(ctx.destination);
+            src.start(at);
+          };
+          const t = ctx.currentTime + 0.01;
+          click(t, 0.9, 3200, 0.045);
+          click(t + 0.075, 0.6, 2200, 0.06);
+        } catch (err) {}
+      }
+
       function triggerFocusSequence() {
         if (isFocusing) return;
+        prepareShutter();
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           finishOpening();
           return;
@@ -2099,6 +2130,7 @@
           if (navigator.vibrate) {
             try { navigator.vibrate(35); } catch (err) {}
           }
+          playShutter();
           if (camCenterHint) camCenterHint.style.opacity = '0';
           cameraChromeLayer.classList.add('dismissed');
           heroStage.classList.add('captured');
