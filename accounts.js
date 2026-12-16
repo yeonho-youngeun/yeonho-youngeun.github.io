@@ -1,15 +1,17 @@
 document.querySelectorAll('.copy-account').forEach(button => {
  button.addEventListener('click', async () => {
   const status = document.getElementById('accountStatus');
-  try { await navigator.clipboard.writeText(button.dataset.account); status.textContent = '계좌번호를 복사했습니다.'; }
-  catch { status.textContent = '계좌번호: ' + button.dataset.account; }
+  const account = await window.secureData.get('account', button.dataset.accountId);
+  try { await navigator.clipboard.writeText(account); status.textContent = '계좌번호를 복사했습니다.'; }
+  catch { status.textContent = '복사에 실패했습니다. 브라우저의 클립보드 권한을 확인해 주세요.'; }
  });
 });
 
 document.querySelectorAll('[data-kakaopay-open]').forEach(button => {
  button.addEventListener('click', async () => {
   const row = button.closest('.account-row');
-  const account = button.dataset.account || row?.querySelector('.copy-account')?.dataset.account;
+  const accountId = button.dataset.accountId || row?.querySelector('.copy-account')?.dataset.accountId;
+  const account = accountId ? await window.secureData.get('account', accountId) : '';
   const status = document.getElementById('accountStatus');
   let copied = false;
 
@@ -20,7 +22,7 @@ document.querySelectorAll('[data-kakaopay-open]').forEach(button => {
 
   if (status) status.textContent = copied
    ? '계좌번호를 복사했어요. 카카오페이 앱을 여는 중입니다.'
-   : '카카오페이 앱을 여는 중입니다. 계좌번호는 직접 복사해 주세요.';
+   : "카카오페이 앱을 여는 중입니다. '계좌 복사' 버튼으로 계좌번호를 복사해 주세요.";
 
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
   const isAndroid = /Android/.test(navigator.userAgent);
