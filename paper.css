@@ -450,3 +450,9 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 .account-number-line{display:flex;align-items:center;gap:8px;margin-top:5px}
 .account-number-line p{margin:0!important;line-height:1.2}
 .account-number-line .account-bank{display:inline-flex;margin:0;padding:4px 6px;border:1px solid #e0d2cf;border-radius:999px;font-size:12px;line-height:1;white-space:nowrap}
+
+/* Account actions side by side to keep each row short. */
+.account-row{min-height:0;padding:14px 0}
+.account-row:not(.account-pending-row){display:flex;align-items:center;justify-content:space-between;gap:10px}
+.account-row .account-buttons{position:static;transform:none;display:flex;flex-direction:row;gap:6px;width:auto;flex:none}
+.account-row .account-buttons button{width:72px;min-width:72px;height:36px;min-height:36px}
