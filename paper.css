@@ -456,3 +456,39 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 .account-row:not(.account-pending-row){display:flex;align-items:center;justify-content:space-between;gap:10px}
 .account-row .account-buttons{position:static;transform:none;display:flex;flex-direction:row;gap:6px;width:auto;flex:none}
 .account-row .account-buttons button{width:72px;min-width:72px;height:36px;min-height:36px}
+
+/* ===== Calendar section (mockup 2026-12) ===== */
+#when .calendar-title{font-size:30px;letter-spacing:.32em;margin:0 0 14px;padding-left:.32em}
+#when .cal-ornament{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 22px;color:#d4a9b1}
+#when .cal-ornament i{display:block;width:72px;height:1px;background:currentColor;position:relative}
+#when .cal-ornament i:first-child::before,#when .cal-ornament i:last-child::after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:currentColor}
+#when .cal-ornament i:first-child::before{left:-4px}#when .cal-ornament i:last-child::after{right:-4px}
+#when .cal-ornament b{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:-9px 0 0 -1.5px currentColor,9px 0 0 -1.5px currentColor;margin:0 10px}
+#when .calendar-event-info{margin:0 0 16px}
+#when .cal-date-hand{font-family:'Gyeonggi Batang','Noto Serif KR',serif!important;font-weight:400;font-size:22px;line-height:1.6;letter-spacing:-.01em;color:var(--burgundy);margin:0}
+#when .calendar-venue{font-size:17px;font-weight:500;color:#3e3537;margin-top:8px}
+#when .cal-add-row{display:flex;align-items:center;justify-content:center;gap:0;margin:0 0 44px;color:#d4a9b1}
+#when .cal-add-row::before,#when .cal-add-row::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,currentColor 0 0) center/100% 1px no-repeat;position:relative}
+#when .cal-add-row::before{background:radial-gradient(circle,currentColor 2.5px,transparent 3px) left center/6px 6px no-repeat,linear-gradient(currentColor,currentColor) right center/26px 1px no-repeat;height:6px}
+#when .cal-add-row::after{background:radial-gradient(circle,currentColor 2.5px,transparent 3px) right center/6px 6px no-repeat,linear-gradient(currentColor,currentColor) left center/26px 1px no-repeat;height:6px}
+#when .cal-add-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 20px;border:1px solid #d9b3ba;border-radius:999px;background:#fffdfc;color:#8a5562;font:500 14px Pretendard,'Noto Sans KR',sans-serif;cursor:pointer}
+#when .cal-add-btn svg{color:#a7707c}
+#when .cal-add-btn:active{transform:scale(.98)}
+#when .calendar-card{position:relative;overflow:visible;margin-top:0;padding-top:30px}
+#when .cal-month-label{position:absolute;left:50%;top:0;transform:translate(-50%,-62%);display:flex;align-items:baseline;gap:8px;white-space:nowrap;padding:0 8px;line-height:1}
+#when .cal-month-ko{font-size:30px;font-family:'Gyeonggi Batang','Noto Serif KR',serif!important;color:var(--burgundy)}
+#when .cal-month-en{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:26px;color:var(--burgundy)}
+#when .calendar-week span{color:#3d3537;letter-spacing:.02em}
+#when .calendar-week span:first-child{color:#9d4a5c}
+#when .cal-cell.sun{color:#9d4a5c}
+#when .cal-cell.empty{color:#b9b0b2}
+#when .wedding-day-badge{width:44px;height:40px;font-size:18px}
+#when .dday-unit-card{flex-direction:column-reverse;gap:12px;padding:16px 3px 14px;background:#efebe8b3;border-radius:12px}
+#when .dday-label{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:13px;letter-spacing:.06em;color:#6d6264}
+#when .dday-num{font-family:'Cormorant Garamond',serif!important;font-size:34px!important;font-style:italic;font-size:30px;color:#2f2829}
+#when .dday-num.sec{color:#2f2829}
+#when .countdown{margin-top:26px;font-size:16px;color:#5d5254}
+#when .countdown span{color:var(--burgundy)}
+#when .countdown strong{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-weight:500;font-size:28px;color:var(--burgundy);margin-left:8px}
+#when .dday-num,#when .countdown strong{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+#when .cal-month-ko{font-size:30px}
