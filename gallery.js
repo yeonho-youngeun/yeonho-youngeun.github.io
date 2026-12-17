@@ -50,7 +50,7 @@
  close.addEventListener('click',dismiss);prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));modal.addEventListener('click',e=>{if(e.target===modal)dismiss();});modal.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss();if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1);if(e.key==='Tab'){e.preventDefault();const controls=[close,prev,next],i=controls.indexOf(document.activeElement);controls[(i+(e.shiftKey?-1:1)+3)%3].focus();}});
  let resizeFrame;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(fit);},{passive:true});
  more.addEventListener('click',addPhotos);
- loadGalleryResource('gallery-manifest.json?v=gallery-20261214', async url => {
+ loadGalleryResource('gallery-manifest.json?v=gallery-20261217', async url => {
   const response = await fetch(url);
   if (!response.ok) throw new Error('Gallery manifest request failed');
   return response.json();
