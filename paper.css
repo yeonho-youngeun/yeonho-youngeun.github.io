@@ -465,7 +465,7 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 #when .cal-ornament i:first-child::before{left:-4px}#when .cal-ornament i:last-child::after{right:-4px}
 #when .cal-ornament b{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:-9px 0 0 -1.5px currentColor,9px 0 0 -1.5px currentColor;margin:0 10px}
 #when .calendar-event-info{margin:0 0 16px}
-#when .cal-date-hand{font-family:'UhBee Yul','Gyeonggi Batang',serif!important;font-weight:400;font-size:30px;line-height:1.45;letter-spacing:-.01em;color:var(--burgundy);margin:0}
+#when .cal-date-hand{font-family:'Gyeonggi Batang','Noto Serif KR',serif!important;font-weight:400;font-size:22px;line-height:1.6;letter-spacing:-.01em;color:var(--burgundy);margin:0}
 #when .calendar-venue{font-size:17px;font-weight:500;color:#3e3537;margin-top:8px}
 #when .cal-add-row{display:flex;align-items:center;justify-content:center;gap:0;margin:0 0 44px;color:#d4a9b1}
 #when .cal-add-row::before,#when .cal-add-row::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,currentColor 0 0) center/100% 1px no-repeat;position:relative}
@@ -476,7 +476,7 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 #when .cal-add-btn:active{transform:scale(.98)}
 #when .calendar-card{position:relative;overflow:visible;margin-top:0;padding-top:30px}
 #when .cal-month-label{position:absolute;left:50%;top:0;transform:translate(-50%,-62%);display:flex;align-items:baseline;gap:8px;white-space:nowrap;padding:0 8px;line-height:1}
-#when .cal-month-ko{font-size:38px;font-family:'UhBee Yul','Gyeonggi Batang',serif!important;color:var(--burgundy)}
+#when .cal-month-ko{font-size:30px;font-family:'Gyeonggi Batang','Noto Serif KR',serif!important;color:var(--burgundy)}
 #when .cal-month-en{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:26px;color:var(--burgundy)}
 #when .calendar-week span{color:#3d3537;letter-spacing:.02em}
 #when .calendar-week span:first-child{color:#9d4a5c}
@@ -491,4 +491,4 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 #when .countdown span{color:var(--burgundy)}
 #when .countdown strong{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-weight:500;font-size:28px;color:var(--burgundy);margin-left:8px}
 #when .dday-num,#when .countdown strong{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
-#when .cal-month-ko{font-size:44px}
+#when .cal-month-ko{font-size:30px}
