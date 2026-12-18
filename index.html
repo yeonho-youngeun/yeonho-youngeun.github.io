@@ -1661,7 +1661,7 @@
 <link rel="stylesheet" href="responsive.css" />
 <link rel="stylesheet" href="notebook.css" />
 <link rel="stylesheet" href="readability.css" />
-<link rel="stylesheet" href="paper.css?v=calendar-2" />
+<link rel="stylesheet" href="paper.css?v=hero-next-1" />
 </head>
 <body>
 
@@ -1684,6 +1684,7 @@
         />
         <div id="posterVignette" class="poster-vignette" hidden></div>
       </div>
+      <button type="button" id="heroNext" class="hero-next" aria-label="청첩장 본문으로 이동"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
       <!-- 프레임이 사라진 뒤 나타나는 웨딩 포스터 오버레이 -->
       <div id="posterOverlay" class="poster-overlay">
@@ -2145,6 +2146,16 @@
       }
 
       // 셔터 버튼이나 카메라 화면 어디든 터치/클릭하면 실행 (자동 타이머 없음)
+      // 첫 화면 아래 화살표: 첫 번째 영역으로 이동하면서 글자 효과를 바로 시작
+      document.getElementById('heroNext').addEventListener('click', e => {
+        e.stopPropagation();
+        const invite = document.getElementById('invite');
+        invite.querySelector('.invite-copy')?.classList.add('is-visible');
+        invite.querySelector('.heart-thread')?.classList.add('is-drawing');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scrollTo({ top: invite.getBoundingClientRect().top + scrollY, behavior: reduce ? 'auto' : 'smooth' });
+      });
+
       heroStage.addEventListener('click', () => {
         if (!isFocusing) triggerFocusSequence();
       });
