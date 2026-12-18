@@ -179,7 +179,7 @@
     }
 
     .poster-vignette.visible {
-      opacity: 1;
+      opacity: 0;
     }
 
     /* 포스터 오버레이 타이포그래피 ('다시 찍기' 버튼 없음) */
@@ -1661,7 +1661,7 @@
 <link rel="stylesheet" href="responsive.css" />
 <link rel="stylesheet" href="notebook.css" />
 <link rel="stylesheet" href="readability.css" />
-<link rel="stylesheet" href="paper.css?v=calendar-2" />
+<link rel="stylesheet" href="paper.css?v=hero-next-1" />
 </head>
 <body>
 
@@ -1682,8 +1682,9 @@
           class="wedding-photo"
           onerror="if (this.dataset.retried) { this.style.visibility = 'hidden'; } else { this.dataset.retried = 'true'; this.src = 'https://yeonho-youngeun.github.io/assets/main-poster-pink.jpg'; }"
         />
-        <div id="posterVignette" class="poster-vignette"></div>
+        <div id="posterVignette" class="poster-vignette" hidden></div>
       </div>
+      <button type="button" id="heroNext" class="hero-next" aria-label="청첩장 본문으로 이동"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
       <!-- 프레임이 사라진 뒤 나타나는 웨딩 포스터 오버레이 -->
       <div id="posterOverlay" class="poster-overlay">
@@ -1986,7 +1987,7 @@
       </section>
 
       </section>
-      <section class="ed-section snap-section" id="snap"><div class="ed-eyebrow">GUEST SNAP</div><h2 class="snap-heading">우리들의 순간</h2><div class="guest-snap-card"><img class="guest-snap-cover" src="https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?auto=format&fit=crop&w=900&q=85" alt="카메라와 사진으로 남기는 추억" loading="lazy"><div class="guest-snap-body"><p class="snap-date">2027년 4월 17일(당일)부터<br>사진 및 영상 업로드가 가능합니다.</p><div class="snap-message"><p>소중한 순간을 담아주세요.</p><p>여러분의 시선으로 담아주신 순간들이<br>저희에게는 영원한 기억이 됩니다.</p><p>결혼식의 행복한 순간을 함께 나눠주세요.<br>여러분의 사진 한 장이<br>저희에게 소중한 보물이 될 거예요 :)</p></div><button type="button" class="guest-snap-upload" disabled><span aria-hidden="true">☁ ↑</span>사진 및 영상 업로드</button><p id="snapStatus" class="small-note" role="status">업로드 기능 준비 중</p><input id="snapInput" type="file" accept="image/*,video/*" multiple hidden disabled></div></div><a class="snap-page-link" href="./snap/">스냅 전용 페이지 열기 <span aria-hidden="true">→</span></a></section>
+      <section class="ed-section snap-section" id="snap"><div class="ed-eyebrow">GUEST SNAP</div><h2 class="snap-heading">우리들의 순간</h2><div class="guest-snap-card"><img class="guest-snap-cover" src="https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?auto=format&fit=crop&w=900&q=85" alt="카메라와 사진으로 남기는 추억" loading="lazy"><div class="guest-snap-body"><p class="snap-date">2027년 4월 17일(당일)부터<br>사진 및 영상 업로드가 가능합니다.</p><div class="snap-message"><p>소중한 순간을 담아주세요.</p><p>여러분의 시선으로 담아주신 순간들이<br>저희에게는 영원한 기억이 됩니다.</p><p>결혼식의 행복한 순간을 함께 나눠주세요.<br>여러분의 사진 한 장이<br>저희에게 소중한 보물이 될 거예요 :)</p></div><button type="button" class="guest-snap-upload" disabled><span aria-hidden="true">☁ ↑</span>사진 및 영상 업로드</button><p id="snapStatus" class="small-note" role="status">업로드 기능 준비 중</p><input id="snapInput" type="file" accept="image/*,video/*" multiple hidden disabled></div></div></section>
       <div class="simple-share"><button type="button" id="kakaoShare" disabled>카카오톡으로 청첩장 공유</button><p id="shareStatus" role="status"></p></div><section class="closing closing-photo" aria-label="마지막 웨딩 사진"><img src="assets/closing-photo.png" alt="두 사람의 웨딩 사진" loading="lazy"><div class="closing-message" aria-label="서로의 가장 좋은 친구이자 동반자가 되어, 예쁘고 단단하게 잘 살겠습니다. 함께해 주셔서 감사합니다. 신랑 이연호 신부 김영은"><p>“서로의 가장 좋은 친구이자<br>동반자가 되어,<br>예쁘고 단단하게 잘 살겠습니다.<br>함께해 주셔서 감사합니다.”</p><p>— 신랑 이연호 신부 김영은</p></div></section>
     </main>
   </div>
@@ -2145,6 +2146,16 @@
       }
 
       // 셔터 버튼이나 카메라 화면 어디든 터치/클릭하면 실행 (자동 타이머 없음)
+      // 첫 화면 아래 화살표: 첫 번째 영역으로 이동하면서 글자 효과를 바로 시작
+      document.getElementById('heroNext').addEventListener('click', e => {
+        e.stopPropagation();
+        const invite = document.getElementById('invite');
+        invite.querySelector('.invite-copy')?.classList.add('is-visible');
+        invite.querySelector('.heart-thread')?.classList.add('is-drawing');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scrollTo({ top: invite.getBoundingClientRect().top + scrollY, behavior: reduce ? 'auto' : 'smooth' });
+      });
+
       heroStage.addEventListener('click', () => {
         if (!isFocusing) triggerFocusSequence();
       });
