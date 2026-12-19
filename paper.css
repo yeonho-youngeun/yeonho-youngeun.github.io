@@ -492,12 +492,3 @@ html,body,.mobile-shell{scroll-snap-type:none!important;scroll-behavior:auto!imp
 #when .countdown strong{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-weight:500;font-size:28px;color:var(--burgundy);margin-left:8px}
 #when .dday-num,#when .countdown strong{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 #when .cal-month-ko{font-size:30px}
-
-/* Hero: small bottom margin with an arrow to the first section (after the camera opening). */
-.hero-stage.captured{background-color:var(--paper,#fcfaf7)}
-.hero-stage.captured .photo-frame-container.poster-expanded{bottom:58px;height:auto}
-.hero-next{position:absolute;left:0;right:0;bottom:0;height:58px;z-index:25;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--burgundy);opacity:0;visibility:hidden;pointer-events:none;cursor:pointer;transition:opacity .8s ease .4s,visibility 0s linear 1.2s}
-.hero-stage.captured .hero-next{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .8s ease .4s,visibility 0s}
-.hero-next svg{animation:heroNextBob 1.8s ease-in-out infinite}
-@keyframes heroNextBob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
-@media(prefers-reduced-motion:reduce){.hero-next svg{animation:none}}
