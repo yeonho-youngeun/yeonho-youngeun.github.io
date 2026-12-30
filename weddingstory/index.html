@@ -12,6 +12,25 @@
 <title>Our Wedding Story</title>  <script src="../secure-data.js?v=3"></script>  <script>
   // The game gallery reads the same list as the main invitation (gallery-manifest.json).
   (async () => {
+    // Give viewport-sized scenes, fixed controls and the game canvas one shared viewport.
+    if (window.frameElement?.id === 'story-frame') {
+      history.replaceState(history.state, '', parent.location.href);
+    } else if (window === window.top && matchMedia('(min-width: 768px) and (hover: hover)').matches) {
+      document.documentElement.classList.add('story-desktop');
+      document.addEventListener('DOMContentLoaded', () => {
+        const frame = document.createElement('iframe');
+        frame.id = 'story-frame';
+        frame.title = '이연호와 김영은의 게임 청첩장';
+        const url = new URL(location.href);
+        url.searchParams.set('storyFrame', '1');
+        frame.src = url.href;
+        const fit = () => frame.style.setProperty('--fit', Math.min(1, Math.max(1,innerHeight - 24) / 896));
+        fit();
+        window.addEventListener('resize', fit);
+        document.getElementById('root').append(frame);
+      });
+      return;
+    }
     let photos = [];
     try {
       const response = await fetch('../gallery-manifest.json', { cache: 'no-cache' });
@@ -27,5 +46,33 @@
   </script>
   <link rel="stylesheet" crossorigin href="../rpg/assets/index-7RopGzJU-verified.css?v=venue-name-2">
   <style>.map-account .map-account-number{gap:5px;margin-top:4px}.map-account .map-account-number button{flex:1 1 0;width:auto;min-width:0;min-height:36px;margin:0;padding:2px 4px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:3px}.map-account .map-account-copy{color:#65391f;background:#fff0d4;border:1px solid #ae7439;border-radius:8px}.map-account .map-account-copy img{display:block;width:16px;margin:0!important}.map-account .map-account-transfer{color:#171400;background:#fee500;border:0;border-radius:8px;box-shadow:none;font-weight:700}.map-account .map-account-transfer svg{display:block;flex:none}</style>
-<link rel="stylesheet" href="./guests.css?v=letter-1">
+<link rel="stylesheet" href="./guests.css?v=bubble-1">
+<style>
+  html.story-desktop, .story-desktop body, .story-desktop #root {
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    overflow: hidden;
+    background: #f5f0e7;
+  }
+  .story-desktop #root {
+    display: grid;
+    place-items: center;
+    grid-template: 100% / 100%;
+    background: radial-gradient(ellipse, #fffaf2, #ede3d5);
+  }
+  #story-frame {
+    display: block;
+    width: 414px;
+    height: 896px;
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 12px 44px #5d3c2826, 0 0 0 1px #8d67482e;
+    transform: scale(var(--fit));
+  }
+  @media (max-width: 767px) {
+    #story-frame { width: 100vw; height: 100dvh; transform: none; border-radius: 0; }
+  }
+</style>
 </head><body><div id="root"></div></body></html>
