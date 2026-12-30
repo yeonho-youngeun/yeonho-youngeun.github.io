@@ -17,3 +17,71 @@
   .npc-guest.smiling:not(.walking):not(:active) .guest-body { visibility: hidden; }
   .npc-guest.smiling:not(.walking):not(:active) .guest-smile { visibility: visible; }
 }
+
+.banquet-page {
+  --hall-bottom: calc(63px + env(safe-area-inset-bottom, 0px));
+  --hall-size: clamp(44px, 12vw, 50px);
+}
+.banquet-page .npc-layer { bottom: calc(var(--hall-bottom) + var(--hall-size) + 37px); }
+.banquet-page .hall-actions {
+  position:absolute; z-index:8; bottom:var(--hall-bottom); left:50%; transform:translateX(-50%);
+  display:grid; width:min(93%, 318px); grid-template-columns:var(--hall-size) 1fr var(--hall-size); gap:8px;
+}
+.hall-actions > span {
+  position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%);
+  color:#67371e; background:#fff4da; border:1px solid #c18b53; padding:3px 11px;
+  font:bold 13px/1.2 sans-serif; border-radius:20px; white-space:nowrap;
+}
+.hall-actions button,.hall-letter .letter-send {
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  height:var(--hall-size); padding:0; color:#69381f;
+  font:800 clamp(14px,4.1vw,17px)/1 sans-serif; letter-spacing:-.5px; white-space:nowrap;
+  border:2px solid #8c4f29; border-radius:40px; cursor:pointer;
+  background:linear-gradient(#fffefa,#fff3d2 58%,#ffdea1);
+  box-shadow:inset 0 0 0 2px #fff7df,inset 0 0 0 3px #e7b56a,0 3px #b67c45,0 5px 5px #69371147;
+  text-shadow:0 1px white;
+}
+.hall-actions button:disabled,.hall-letter button:disabled { filter:saturate(.3); opacity:.65; cursor:default }
+.hall-actions button:enabled:active,.hall-letter button:enabled:active { translate:0 2px }
+.hall-prev::before,.hall-next::before {
+  content:""; width:10px; height:10px; border:solid #ae5c2b; border-width:0 3px 3px 0;
+  transform:translateX(2px) rotate(135deg);
+}
+.hall-next::before { transform:translateX(-2px) rotate(-45deg) }
+.hall-write::before,.hall-letter h2::before {
+  content:""; width:clamp(30px,9vw,38px); aspect-ratio:1; background:url(letter.svg) center/contain no-repeat;
+}
+.letter-overlay {
+  position:fixed; inset:0; margin:auto; z-index:10000; width:min(100%,520px); height:100dvh;
+  display:flex; padding:14px; overflow:auto; overscroll-behavior:contain; background:#391b126e;
+}
+.hall-letter {
+  position:relative; margin:auto; width:min(100%,360px); flex:none; box-sizing:border-box;
+  color:#643c27; background:linear-gradient(#fff6df,#fffaf0 32%,#fff5df);
+  border:2px solid #935835; border-radius:25px; padding:20px 21px 22px;
+  box-shadow:inset 0 0 0 4px #fff7e6,inset 0 0 0 5px #dab377,0 5px #a16a41,0 14px 30px #32190945;
+  display:grid; gap:13px; font:600 14px/1.4 sans-serif; text-align:left;
+}
+.hall-letter h2 { display:flex; align-items:center; justify-content:center; gap:6px; margin:0; font-size:20px; letter-spacing:-.7px; color:#63361f }
+.hall-letter .letter-close { position:absolute; right:6px; top:6px; width:44px; height:44px; background:transparent; color:#905735; border:none; font:24px sans-serif; cursor:pointer }
+.hall-letter .letter-note { margin:-8px 0 0; text-align:center; font:13px/1.45 sans-serif; color:#875e40; padding-bottom:12px; border-bottom:1px dashed #daba88 }
+.hall-letter label { display:block; position:relative }
+.hall-letter input:not([type=radio]),.hall-letter textarea {
+  display:block; margin:5px 0 0; width:100%; box-sizing:border-box; border-radius:11px; border:1px solid #d2ae7e;
+  background:#fffefa; color:#51331e; font:16px/1.5 sans-serif; padding:10px 12px; box-shadow:inset 0 2px 4px #ad80451a;
+}
+.hall-letter textarea { height:clamp(97px,16dvh,145px); resize:none; line-height:26px; background:repeating-linear-gradient(#fffefa 0 25px,#f1e1c8 25px 26px) 0 6px }
+.hall-letter small { position:absolute; right:0; top:2px; font:12px sans-serif; color:#895c42 }
+.hall-letter fieldset { display:flex; gap:8px; min-width:0; border:0; margin:0; padding:0 }
+.hall-letter legend { padding:0 0 5px }
+.letter-gender label { display:flex; flex:1; justify-content:center; align-items:center; gap:6px; border:1px solid #d7b485; background:#fffdf7; border-radius:12px; min-height:48px; cursor:pointer }
+.letter-gender label:has(:checked) { border-color:#ba634e; background:#ffe4d6; box-shadow:inset 0 0 0 1px #ba634e }
+.letter-gender label::before { content:""; width:30px; height:44px; background:url(../rpg/assets/guests/male-1-right.webp) center/contain no-repeat }
+.letter-gender label:last-child::before { background-image:url(../rpg/assets/guests/female-1-left.webp) }
+.letter-gender input { margin:0; accent-color:#af543d; order:1 }
+.hall-letter .letter-send { width:100%; height:46px }
+.hall-letter .letter-send::before { content:"♥"; color:#df6876 }
+.hall-letter :focus-visible { outline:2px solid #b3563e; outline-offset:1px }
+dialog.letter-overlay { border:0; max-width:100%; max-height:100dvh; box-sizing:border-box; background:transparent }
+dialog.letter-overlay:not([open]) { display:none }
+dialog.letter-overlay::backdrop { background:#391b126e }
