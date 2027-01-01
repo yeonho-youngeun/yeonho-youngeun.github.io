@@ -1,18 +1,18 @@
 /* Wedding Story map tab: every card shares one flower frame, title sign and type scale. */
 .mk{word-break:keep-all;display:flex;flex-direction:column;gap:30px;width:94%;margin:22px auto 24px}
-.mk .mk-card{position:relative;border:22px solid transparent;border-image:url(map-ui/frame.png) 200 fill / 80px stretch;padding:24px 4px 40px;text-align:center;color:#4a2d1c;font-family:"Pretendard Variable",Pretendard,sans-serif;filter:drop-shadow(0 4px 0 #6b421f44)}
-.mk .mk-h{position:absolute;left:50%;top:-31px;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;transform:translateX(-50%);margin:0;padding:8px 22px;white-space:nowrap;border:3px solid #5e3718;border-radius:999px;background:linear-gradient(#e9aa68,#c98243);box-shadow:inset 0 0 0 2px #f6cb91,0 4px 0 #6b421f55}
-.mk .mk-h span{font-family:Jua,sans-serif!important;font-size:21px;font-weight:400;line-height:1.2;color:#fff;text-shadow:-1.5px -1.5px 0 #5e3718,1.5px -1.5px 0 #5e3718,-1.5px 1.5px 0 #5e3718,1.5px 1.5px 0 #5e3718,0 3px 0 #5e3718}
-.mk .mk-h img{width:30px;height:30px;image-rendering:pixelated}
+.mk .mk-card{position:relative;border:22px solid transparent;border-image:url(map-ui/frame.png) 200 fill / 80px stretch;padding:24px 4px 40px;text-align:center;color:#4a2d1c;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.mk .mk-h{position:absolute;left:0;right:0;width:max-content;top:-31px;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto;padding:8px 22px;white-space:nowrap;border:3px solid #5e3718;border-radius:999px;background:linear-gradient(#e9aa68,#c98243);box-shadow:inset 0 0 0 2px #f6cb91,0 4px 0 #6b421f55}
+.mk .mk-h span{font-family:Jua,sans-serif!important;font-size:21px;font-weight:400;line-height:1.2;color:#fff;-webkit-text-stroke:2.5px #5e3718;paint-order:stroke fill;text-shadow:0 2px 0 #5e3718}
+.mk .mk-h img{width:28px;height:28px;image-rendering:auto}
 .mk p{margin:6px 0;font-size:15px;line-height:1.6;color:#4a2d1c}
 .mk p.mk-strong{font-family:Jua,sans-serif!important;font-size:18px;font-weight:400;line-height:1.5;color:#5a3622}
-.mk .mk-city{display:block;width:100%;height:160px;object-fit:cover;margin:0 0 10px;border:3px solid #b77b45;border-radius:10px}
+.mk .mk-city{display:block;width:100%;height:auto;aspect-ratio:396/252;object-fit:cover;image-rendering:auto;margin:0 0 10px;border:3px solid #b77b45;border-radius:10px}
 .mk .mk-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
 .mk .mk-btn{display:flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;height:40px;min-height:0;margin:0;padding:0 4px;border:2px solid #7a4a22;border-radius:10px;background:linear-gradient(#fff6df,#ffdfa8);box-shadow:inset 0 0 0 2px #fff9ea,0 3px 0 #7a4a22;color:#5a3622;font-family:Jua,sans-serif!important;font-size:14px;text-decoration:none;white-space:nowrap}
 .mk .mk-btn.pay{border-color:#8a6d00;background:linear-gradient(#fff06a,#fee500);box-shadow:inset 0 0 0 2px #fff7a8,0 3px 0 #9a7b00;color:#171400}
 .mk .mk-btn svg{display:block;width:15px;height:15px;margin:0}
-.mk p.mk-line{display:inline-block;margin:2px 0 10px;padding:10px 16px;font-size:22px;white-space:nowrap;border:2px solid #e8b7a6;border-radius:999px;background:#ffe9e0;box-shadow:inset 0 0 0 3px #fff6f2}
-.mk em{display:inline-block;width:27px;height:27px;line-height:27px;border-radius:50%;font-style:normal;font-size:17px;color:#fff}
+.mk p.mk-line{display:inline-block;margin:2px 0 10px;padding:10px 16px;font-size:clamp(17px,5vw,21px);white-space:nowrap;border:2px solid #e8b7a6;border-radius:999px;background:#ffe9e0;box-shadow:inset 0 0 0 3px #fff6f2}
+.mk em{display:inline-block;vertical-align:middle;margin:0 3px;width:27px;height:27px;line-height:27px;border-radius:50%;font-style:normal;font-size:17px;color:#fff}
 .mk em.l1{background:#3d6fb4}.mk em.l2{background:#3f9b45}
 .mk p.mk-exit{margin:8px 0 10px;font-family:Jua,sans-serif!important;font-size:28px;line-height:1.3;color:#b0432f}
 .mk .mk-way{counter-reset:way;list-style:none;margin:0 6px;padding:0;text-align:left}
@@ -29,3 +29,6 @@
 .mk .mk-acc{display:grid;grid-template-columns:1fr 64px 64px;gap:6px;align-items:center;margin-top:8px;padding:8px 8px 10px;border:2px solid #ecd0a4;border-radius:12px;background:#fffaf0;text-align:left}
 .mk .mk-acc b{display:block;font:400 16px Jua,sans-serif!important}
 .mk .mk-acc small{font-size:13px;color:#8a6a52}
+.mk .mk-btns{grid-template-columns:1.1fr 1.25fr .85fr}
+.mk .mk-btns .mk-btn{padding-inline:1px;font-size:clamp(12px,3.7vw,14px)}
+.mk .mk-btns svg{width:clamp(17px,5.3vw,22px);height:auto;flex:none}
